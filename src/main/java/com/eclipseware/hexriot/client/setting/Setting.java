@@ -1,0 +1,113 @@
+package com.eclipseware.hexriot.client.setting;
+
+import com.eclipseware.hexriot.client.module.Module;
+import java.util.ArrayList;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+
+/* JADX INFO: loaded from: hexriot-1-.jar:com/eclipseware/hexriot/client/setting/Setting.class */
+@Environment(EnvType.CLIENT)
+public class Setting {
+    private String name;
+    private Module parent;
+    private String mode;
+    private String sval;
+    private ArrayList<String> options;
+    private boolean bval;
+    private double dval;
+    private double min;
+    private double max;
+    private boolean onlyint;
+
+    public Setting(String name, Module parent, String sval, ArrayList<String> options) {
+        this.onlyint = false;
+        this.name = name;
+        this.parent = parent;
+        this.sval = sval;
+        this.options = options;
+        this.mode = "Combo";
+    }
+
+    public Setting(String name, Module parent, boolean bval) {
+        this.onlyint = false;
+        this.name = name;
+        this.parent = parent;
+        this.bval = bval;
+        this.mode = "Check";
+    }
+
+    public Setting(String name, Module parent, double dval, double min, double max, boolean onlyint) {
+        this.onlyint = false;
+        this.name = name;
+        this.parent = parent;
+        this.min = min;
+        this.max = max;
+        this.onlyint = onlyint;
+        this.mode = "Slider";
+        this.dval = clamp(dval);
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public Module getParentMod() {
+        return this.parent;
+    }
+
+    public String getValString() {
+        return this.sval;
+    }
+
+    public void setValString(String in) {
+        this.sval = in;
+    }
+
+    public ArrayList<String> getOptions() {
+        return this.options;
+    }
+
+    public boolean getValBoolean() {
+        return this.bval;
+    }
+
+    public void setValBoolean(boolean in) {
+        this.bval = in;
+    }
+
+    public double getValDouble() {
+        return this.onlyint ? (int) this.dval : this.dval;
+    }
+
+    public void setValDouble(double in) {
+        this.dval = clamp(in);
+    }
+
+    public double getMin() {
+        return this.min;
+    }
+
+    public double getMax() {
+        return this.max;
+    }
+
+    public boolean isCombo() {
+        return this.mode.equalsIgnoreCase("Combo");
+    }
+
+    public boolean isCheck() {
+        return this.mode.equalsIgnoreCase("Check");
+    }
+
+    public boolean isSlider() {
+        return this.mode.equalsIgnoreCase("Slider");
+    }
+
+    public boolean onlyInt() {
+        return this.onlyint;
+    }
+
+    private double clamp(double value) {
+        return Math.max(this.min, Math.min(this.max, value));
+    }
+}

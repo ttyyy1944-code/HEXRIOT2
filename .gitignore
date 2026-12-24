@@ -1,0 +1,7 @@
+.gradle/
+build/
+out/
+.idea/
+*.iml
+*.class
+gradle-9.9.4-bin.zip

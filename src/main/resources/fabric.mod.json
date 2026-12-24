@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "hexriot",
+  "version": "1",
+  "name": "HexRiot",
+  "description": "dont u dare steal ts",
+  "authors": [
+    "ThyDonutMan58",
+    "Usariodelwired"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.eclipseware.hexriot.client.HexRiotDataGenerator"
+    ],
+    "client": [
+      "com.eclipseware.hexriot.client.HexRiotClient"
+    ],
+    "main": [
+      "com.eclipseware.hexriot.HexRiot"
+    ]
+  },
+  "mixins": [
+    "hexriot.mixins.json",
+    {
+      "config": "hexriot.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "1.21.11"
+  }
+}
