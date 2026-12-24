@@ -1,0 +1,46 @@
+name: Build HexRiot
+
+on:
+  push:
+    branches:
+      - main
+      - "fix/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile mod (Java 21)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle 9.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9"
+
+      - name: Build remapped mod JAR
+        run: gradle --no-daemon clean build
+
+      - name: Upload build artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hexriot-build
+          path: |
+            build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
