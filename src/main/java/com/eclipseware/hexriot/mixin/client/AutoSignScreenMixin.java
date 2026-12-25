@@ -19,7 +19,7 @@ public class AutoSignScreenMixin {
     private void onInit(CallbackInfo ci) {
         Module autoSign;
         if (HexRiotClient.INSTANCE != null && HexRiotClient.INSTANCE.moduleManager != null && (autoSign = HexRiotClient.INSTANCE.moduleManager.getModule("AutoSign")) != null && autoSign.isToggled()) {
-            AutoSign.handleScreen((class_7743) this);
+            AutoSign.handleScreen((class_7743) (Object) this);
         }
     }
 }
