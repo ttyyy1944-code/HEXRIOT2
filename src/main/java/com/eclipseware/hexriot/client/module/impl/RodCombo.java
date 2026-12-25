@@ -15,8 +15,9 @@ import net.minecraft.class_1792;
 import net.minecraft.class_1802;
 
 /**
- * Chains a fishing-rod pull into a mace hit, with an optional water clutch.
- * Uses the project's intermediary mappings for Minecraft 1.21.11.
+ * Fishing-rod-to-mace combo. The sequence does not advance until the hook
+ * is attached to the selected target. AutoMace yields while this module owns
+ * the combo sequence.
  */
 @Environment(EnvType.CLIENT)
 public final class RodCombo extends Module {
@@ -24,10 +25,10 @@ public final class RodCombo extends Module {
         IDLE,
         CAST_ROD,
         WAIT_HOOK,
-        REEL_AND_MACE,
-        WATER_CLUTCH
+        REEL_AND_MACE
     }
 
+    private static boolean comboRunning;
     private Stage stage = Stage.IDLE;
     private int previousSlot = -1;
     private int stageTicks;
@@ -35,7 +36,11 @@ public final class RodCombo extends Module {
     private class_1309 target;
 
     public RodCombo() {
-        super("RodCombo", Category.Combat, "Chains a fishing rod pull into a mace hit and optional water clutch.");
+        super("RodCombo", Category.Combat, "Hooks a target with a fishing rod, reels it in, then attacks with a mace.");
+    }
+
+    public static boolean isComboRunning() {
+        return comboRunning;
     }
 
     @Override
@@ -61,6 +66,7 @@ public final class RodCombo extends Module {
             ModuleUtils.switchToSlot(rodSlot);
             stage = Stage.CAST_ROD;
             stageTicks = 0;
+            comboRunning = true;
             return;
         }
 
@@ -74,42 +80,31 @@ public final class RodCombo extends Module {
             }
             case WAIT_HOOK -> {
                 class_1536 hook = mc.field_1724.field_7513;
-                boolean hooked = hook != null && hook.method_26957() != null;
-                if (hooked || stageTicks >= getHookWaitTicks()) {
+                boolean attachedToTarget = hook != null && hook.method_26957() == target;
+                // Never continue to the mace unless the hook actually catches this target.
+                if (attachedToTarget) {
+                    useMainHand(); // reel in while the hook is attached
                     stage = Stage.REEL_AND_MACE;
                     stageTicks = 0;
                 }
             }
             case REEL_AND_MACE -> {
-                if (stageTicks == 1 && mc.field_1724.field_7513 != null) {
-                    useMainHand();
-                }
-
                 int maceSlot = findHotbarItem(class_1802.field_49814);
-                if (maceSlot != -1) {
-                    ModuleUtils.switchToSlot(maceSlot);
-                    if (!maceAttacked && target != null && target.method_5805()
-                            && mc.field_1724.method_7261(0.0f) >= 0.95f) {
-                        mc.field_1761.method_2918(mc.field_1724, target);
-                        mc.field_1724.method_6104(class_1268.field_5808);
-                        maceAttacked = true;
-                    }
+                if (maceSlot == -1) {
+                    return;
                 }
 
-                if (stageTicks >= 6) {
-                    stage = Stage.WATER_CLUTCH;
-                    stageTicks = 0;
+                ModuleUtils.switchToSlot(maceSlot);
+                if (!maceAttacked && target != null && target.method_5805()
+                        && mc.field_1724.method_7261(0.0f) >= 0.95f) {
+                    mc.field_1761.method_2918(mc.field_1724, target);
+                    mc.field_1724.method_6104(class_1268.field_5808);
+                    maceAttacked = true;
                 }
-            }
-            case WATER_CLUTCH -> {
-                if (isWaterClutchEnabled() && mc.field_1724.field_6017 > 4.0d) {
-                    int waterSlot = findHotbarItem(class_1802.field_8705);
-                    if (waterSlot != -1) {
-                        ModuleUtils.switchToSlot(waterSlot);
-                        useMainHand();
-                    }
+
+                if (maceAttacked) {
+                    resetState();
                 }
-                resetState();
             }
             default -> resetState();
         }
@@ -155,16 +150,6 @@ public final class RodCombo extends Module {
         return setting != null ? setting.getValDouble() : 1.2d;
     }
 
-    private int getHookWaitTicks() {
-        Setting setting = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Hook Wait (Ticks)");
-        return setting != null ? Math.max(1, (int) setting.getValDouble()) : 4;
-    }
-
-    private boolean isWaterClutchEnabled() {
-        Setting setting = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Water Clutch");
-        return setting == null || setting.getValBoolean();
-    }
-
     private void resetState() {
         if (mc != null && mc.field_1724 != null && previousSlot >= 0 && previousSlot < 9) {
             ModuleUtils.switchToSlot(previousSlot);
@@ -174,6 +159,7 @@ public final class RodCombo extends Module {
         stageTicks = 0;
         maceAttacked = false;
         target = null;
+        comboRunning = false;
     }
 
     @Override
