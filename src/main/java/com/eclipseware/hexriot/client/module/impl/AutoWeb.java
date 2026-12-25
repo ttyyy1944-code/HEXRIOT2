@@ -11,6 +11,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.class_1268;
 import net.minecraft.class_1657;
+import net.minecraft.class_1297;
 import net.minecraft.class_1802;
 import net.minecraft.class_2338;
 import net.minecraft.class_2350;
@@ -106,11 +107,11 @@ public class AutoWeb extends Module {
     }
 
     private class_2338 findWebTarget() {
-        class_746 class_746Var;
+        class_1657 class_746Var;
         double range = mc.field_1724.method_5996(class_5134.field_47758).method_6194();
-        class_746 class_746Var2 = null;
+        class_1657 class_746Var2 = null;
         double closestDist = Double.MAX_VALUE;
-        for (class_746 class_746Var3 : mc.field_1687.method_18112()) {
+        for (class_1297 class_746Var3 : mc.field_1687.method_18112()) {
             if ((class_746Var3 instanceof class_1657) && (class_746Var = (class_1657) class_746Var3) != mc.field_1724 && class_746Var.method_5805() && mc.field_1724.method_5739(class_746Var) <= range && !FriendManager.isFriend((class_1657) class_746Var)) {
                 double d = mc.field_1724.method_5739(class_746Var);
                 if (d < closestDist) {
