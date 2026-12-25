@@ -289,7 +289,7 @@ public class CrystalAura extends Module {
 
     private double calculateDamage(class_2338 crystalPos) {
         double best = 0.0d;
-        for (class_746 class_746Var : mc.field_1687.method_18456()) {
+        for (class_1657 class_746Var : mc.field_1687.method_18456()) {
             if (class_746Var != mc.field_1724 && class_746Var.method_5805() && !FriendManager.isFriend((class_1657) class_746Var) && !AntiBot.isBot(class_746Var) && !Teams.isTeam(class_746Var)) {
                 best = Math.max(best, calcDmgToPlayer(crystalPos, class_746Var));
             }
