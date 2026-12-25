@@ -18,6 +18,7 @@ import net.minecraft.class_1569;
 import net.minecraft.class_1657;
 import net.minecraft.class_1792;
 import net.minecraft.class_239;
+import net.minecraft.class_3966;
 import net.minecraft.class_2868;
 import net.minecraft.class_304;
 import net.minecraft.class_7923;
