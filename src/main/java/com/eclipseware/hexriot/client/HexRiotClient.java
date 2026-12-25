@@ -377,7 +377,7 @@ public class HexRiotClient implements ClientModInitializer {
         this.settingsManager.rSetting(new Setting("Swap Back", breachSwap, true));
         this.settingsManager.rSetting(new Setting("Swap Back Delay (ms)", breachSwap, 100.0d, 0.0d, 1000.0d, true));
         this.settingsManager.rSetting(new Setting("AutoJump", lungeAssist, true));
-        this.settingsManager.rSetting(new Setting("Range", rodCombo, 6.5d, 2.0d, 8.0d, false));
+        this.settingsManager.rSetting(new Setting("Range", rodCombo, 20.0d, 2.0d, 32.0d, false));
         this.settingsManager.rSetting(new Setting("Fall Threshold", rodCombo, 1.2d, 0.5d, 5.0d, false));
         this.settingsManager.rSetting(new Setting("Trigger Fall Speed", waterClutch, 0.55d, 0.2d, 2.0d, false));
         ArrayList<String> jrModes = new ArrayList<>();
