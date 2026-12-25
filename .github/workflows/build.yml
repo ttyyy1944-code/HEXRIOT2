@@ -38,10 +38,41 @@ jobs:
         with:
           gradle-version: "9.9.4"
 
-      # Loom's override flag writes the migrated sources back to src/main/java.
-      # Do not copy remappedSrc when using this flag.
-      - name: Migrate intermediary source names to Yarn
-        run: gradle --no-daemon migrateMappings --mappings "${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}" --overrideInputsIHaveABackup
+      # Build an identity mapping layer: source and target both retain Intermediary names.
+      - name: Prepare Intermediary identity mappings
+        env:
+          YARN_MAPPINGS: ${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://maven.fabricmc.net/net/fabricmc/yarn/${YARN_MAPPINGS}/yarn-${YARN_MAPPINGS}-v2.jar" -o /tmp/yarn-mappings.jar
+          python3 - <<'PY'
+          import zipfile
+
+          with zipfile.ZipFile("/tmp/yarn-mappings.jar") as jar:
+              candidates = [name for name in jar.namelist() if name.endswith("mappings.tiny")]
+              if len(candidates) != 1:
+                  raise SystemExit(f"Expected one mappings.tiny, found: {candidates}")
+              data = jar.read(candidates[0]).decode("utf-8")
+
+          output = []
+          changed = 0
+          for line in data.splitlines():
+              parts = line.split("\\t")
+              if parts and parts[0] in ("c", "f", "m") and len(parts) >= 3:
+                  if parts[-1] != parts[-2]:
+                      parts[-1] = parts[-2]
+                      changed += 1
+                  line = "\\t".join(parts)
+              output.append(line)
+
+          if not output or not output[0].startswith("tiny\\t2"):
+              raise SystemExit("Downloaded mappings are not Tiny v2")
+          if changed == 0:
+              raise SystemExit("Identity mapping generation changed no entries")
+          with open("/tmp/intermediary-identity.tiny", "w", encoding="utf-8", newline="\\n") as file:
+              file.write("\\n".join(output) + "\\n")
+          print(f"Generated identity overrides for {changed} mapping entries")
+          PY
 
       - name: Build remapped mod JAR
         run: gradle --no-daemon clean build
