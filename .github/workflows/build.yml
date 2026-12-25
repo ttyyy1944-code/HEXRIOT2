@@ -39,10 +39,10 @@ jobs:
           gradle-version: "9.9.4"
 
       - name: Migrate intermediary source names to Yarn
-        run: gradle --no-daemon migrateMappings --mappings "${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}" --overrideInputsIHaveABackup
+        run: gradle --no-daemon migrateMappings --input "src/main/java" --output "src/main/java" --mappings "${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}" --overrideInputsIHaveABackup
 
       - name: Build remapped mod JAR
-        run: gradle --no-daemon clean build -Pmapping_namespace=yarn -Pmapping_version="${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}"
+        run: gradle --no-daemon clean build
 
       - name: Upload build artifacts
         if: success()
