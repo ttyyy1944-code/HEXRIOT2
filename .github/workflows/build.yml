@@ -38,6 +38,9 @@ jobs:
         with:
           gradle-version: "9.9.4"
 
+      - name: Migrate intermediary source names to Yarn
+        run: gradle --no-daemon migrateMappings --mappings "1.21.11+build.6" --overrideInputsIHaveABackup
+
       - name: Build remapped mod JAR
         run: gradle --no-daemon clean build
 
