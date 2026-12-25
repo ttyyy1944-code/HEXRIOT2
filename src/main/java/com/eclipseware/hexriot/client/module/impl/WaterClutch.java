@@ -39,6 +39,7 @@ public final class WaterClutch extends Module {
     @Override
     public void onTick() {
         if (mc == null || mc.field_1724 == null || mc.field_1687 == null || mc.field_1761 == null) return;
+        if (RodCombo.isComboRunning()) return;
         if (cooldown > 0) { cooldown--; return; }
         if (mc.field_1724.method_24828()) {
             if (placed) {
