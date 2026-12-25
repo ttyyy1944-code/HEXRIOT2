@@ -71,6 +71,7 @@ import com.eclipseware.hexriot.client.module.impl.Tracers;
 import com.eclipseware.hexriot.client.module.impl.Triggerbot;
 import com.eclipseware.hexriot.client.module.impl.WTap;
 import com.eclipseware.hexriot.client.module.impl.Weapons;
+import com.eclipseware.hexriot.client.module.impl.WaterClutch;
 import com.eclipseware.hexriot.client.module.impl.Xray;
 import com.eclipseware.hexriot.client.setting.ConfigManager;
 import com.eclipseware.hexriot.client.setting.Setting;
@@ -129,6 +130,7 @@ public class HexRiotClient implements ClientModInitializer {
         Module breachSwap = new BreachSwap();
         Module lungeAssist = new LungeAssist();
         Module rodCombo = new RodCombo();
+        Module waterClutch = new WaterClutch();
         Module autoMace = new AutoMace();
         Module pearlCatch = new PearlCatch();
         Module jumpReset = new JumpReset();
@@ -376,6 +378,7 @@ public class HexRiotClient implements ClientModInitializer {
         this.settingsManager.rSetting(new Setting("AutoJump", lungeAssist, true));
         this.settingsManager.rSetting(new Setting("Range", rodCombo, 6.5d, 2.0d, 8.0d, false));
         this.settingsManager.rSetting(new Setting("Fall Threshold", rodCombo, 1.2d, 0.5d, 5.0d, false));
+        this.settingsManager.rSetting(new Setting("Trigger Fall Speed", waterClutch, 0.55d, 0.2d, 2.0d, false));
         ArrayList<String> jrModes = new ArrayList<>();
         jrModes.add("Smart");
         jrModes.add("Classic");
