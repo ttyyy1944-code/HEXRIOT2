@@ -58,7 +58,8 @@ jobs:
           changed = 0
           for line in data.splitlines():
               parts = line.split("\t")
-              if parts and parts[0] in ("c", "f", "m") and len(parts) >= 3:
+              indent = len(line) - len(line.lstrip("\t"))
+              if len(parts) > indent and parts[indent] in ("c", "f", "m") and len(parts) >= indent + 3:
                   if parts[-1] != parts[-2]:
                       parts[-1] = parts[-2]
                       changed += 1
