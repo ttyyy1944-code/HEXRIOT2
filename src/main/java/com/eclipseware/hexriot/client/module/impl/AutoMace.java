@@ -55,6 +55,9 @@ public class AutoMace extends Module {
 
     @Override // com.eclipseware.hexriot.client.module.Module
     public void onTick() {
+        if (RodCombo.isComboRunning()) {
+            return;
+        }
         if (mc.field_1724 == null || mc.field_1687 == null) {
             return;
         }
