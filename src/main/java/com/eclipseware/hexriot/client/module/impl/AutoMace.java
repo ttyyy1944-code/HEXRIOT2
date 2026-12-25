@@ -65,15 +65,22 @@ public class AutoMace extends Module {
         attack();
     }
 
-    /** Executes the single mace strike requested by RodCombo after its hook is confirmed. */
+    /** Selects a mace from the hotbar for the strike requested by RodCombo. */
+    public static boolean selectComboMace() {
+        if (mc == null || mc.field_1724 == null) return false;
+        for (int i = 0; i < 9; i++) {
+            if (mc.field_1724.method_31548().method_5438(i).method_7909() == class_1802.field_49814) {
+                mc.field_1724.method_31548().method_61496(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Executes the single mace strike after the selected hotbar slot has synchronized. */
     public static boolean executeComboHit(class_1309 target) {
         if (mc == null || mc.field_1724 == null || mc.field_1761 == null || target == null || !target.method_5805()) return false;
-        int slot = -1;
-        for (int i = 0; i < 9; i++) {
-            if (mc.field_1724.method_31548().method_5438(i).method_7909() == class_1802.field_49814) { slot = i; break; }
-        }
-        if (slot < 0) return false;
-        mc.field_1724.method_31548().method_61496(slot);
+        if (mc.field_1724.method_5998(class_1268.field_5808).method_7909() != class_1802.field_49814) return false;
         mc.field_1761.method_2918(mc.field_1724, target);
         mc.field_1724.method_6104(class_1268.field_5808);
         return true;
