@@ -35,6 +35,7 @@ public final class RodCombo extends Module {
     private static boolean comboRunning;
     private Stage stage = Stage.IDLE;
     private int previousSlot = -1;
+    private class_1268 rodHand = class_1268.field_5808;
     private int stageTicks;
     private boolean maceAttacked;
     private class_1309 target;
@@ -59,17 +60,20 @@ public final class RodCombo extends Module {
                 return;
             }
 
-            int rodSlot = findHotbarItem(class_1802.field_8378);
-            if (rodSlot == -1) {
+            // Prefer the offhand so the player does not need to reserve or select a hotbar slot.
+            boolean rodInOffhand = mc.field_1724.method_5998(class_1268.field_5810).method_7909() == class_1802.field_8378;
+            int rodSlot = rodInOffhand ? -1 : findHotbarItem(class_1802.field_8378);
+            if (!rodInOffhand && rodSlot == -1) {
                 return;
             }
 
             previousSlot = mc.field_1724.method_31548().method_67532();
+            rodHand = rodInOffhand ? class_1268.field_5810 : class_1268.field_5808;
             target = candidate;
             maceAttacked = false;
             float[] rotations = ModuleUtils.getRotations(mc.field_1724.method_33571(), candidate.method_33571());
             RotationManager.keepRotated(rotations[0], rotations[1], 180.0f, false);
-            ModuleUtils.switchToSlot(rodSlot);
+            if (!rodInOffhand) ModuleUtils.switchToSlot(rodSlot);
             stage = Stage.CAST_ROD;
             stageTicks = 0;
             comboRunning = true;
@@ -87,7 +91,7 @@ public final class RodCombo extends Module {
             case CAST_ROD -> {
                 if (target == null || !target.method_5805()) { resetState(); return; }
                 if (!isAimedAtTarget()) return;
-                useMainHand();
+                useRodHand();
                 stage = Stage.WAIT_HOOK;
                 stageTicks = 0;
             }
@@ -166,9 +170,9 @@ public final class RodCombo extends Module {
         return yawError <= 3.5f && pitchError <= 3.5f;
     }
 
-    private void useMainHand() {
-        mc.field_1761.method_2919(mc.field_1724, class_1268.field_5808);
-        mc.field_1724.method_6104(class_1268.field_5808);
+    private void useRodHand() {
+        mc.field_1761.method_2919(mc.field_1724, rodHand);
+        mc.field_1724.method_6104(rodHand);
     }
 
     private double getRange() {
@@ -187,6 +191,7 @@ public final class RodCombo extends Module {
         }
         stage = Stage.IDLE;
         previousSlot = -1;
+        rodHand = class_1268.field_5808;
         stageTicks = 0;
         maceAttacked = false;
         target = null;
