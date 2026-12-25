@@ -39,7 +39,8 @@ public class Hitboxes extends Module {
             if (expand <= 0.0d) {
                 return;
             }
-            for (class_746 class_746Var : mc.field_1687.method_18112()) {
+            for (class_1297 entity : mc.field_1687.method_18112()) {
+                if (!(entity instanceof class_1657 class_746Var)) continue;
                 if (class_746Var != mc.field_1724 && (class_746Var instanceof class_1657)) {
                     double x = class_3532.method_16436(partialTick, ((class_1297) class_746Var).field_6014, class_746Var.method_23317());
                     double y = class_3532.method_16436(partialTick, ((class_1297) class_746Var).field_6036, class_746Var.method_23318());
