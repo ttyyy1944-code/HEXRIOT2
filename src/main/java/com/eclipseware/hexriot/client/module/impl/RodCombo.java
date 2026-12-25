@@ -14,6 +14,7 @@ import net.minecraft.class_1309;
 import net.minecraft.class_1536;
 import net.minecraft.class_1792;
 import net.minecraft.class_1802;
+import net.minecraft.class_3532;
 
 /**
  * Fishing-rod-to-mace combo. The sequence does not advance until the hook
@@ -27,6 +28,7 @@ public final class RodCombo extends Module {
         CAST_ROD,
         WAIT_HOOK,
         RETRY_CAST,
+        SELECT_MACE,
         REEL_AND_MACE
     }
 
@@ -84,7 +86,7 @@ public final class RodCombo extends Module {
         switch (stage) {
             case CAST_ROD -> {
                 if (target == null || !target.method_5805()) { resetState(); return; }
-                if (!RotationManager.isAtTarget()) return;
+                if (!isAimedAtTarget()) return;
                 useMainHand();
                 stage = Stage.WAIT_HOOK;
                 stageTicks = 0;
@@ -95,9 +97,9 @@ public final class RodCombo extends Module {
                 // Never continue to the mace unless the hook actually catches this target.
                 if (attachedToTarget) {
                     useMainHand(); // reel in while the hook is attached
-                    stage = Stage.REEL_AND_MACE;
+                    stage = Stage.SELECT_MACE;
                     stageTicks = 0;
-                } else if (stageTicks >= 20) {
+                } else if (stageTicks >= 40) {
                     // Retrieve a missed cast, then automatically cast again.
                     useMainHand();
                     stage = Stage.RETRY_CAST;
@@ -111,14 +113,21 @@ public final class RodCombo extends Module {
                     stageTicks = 0;
                 }
             }
-            case REEL_AND_MACE -> {
-                if (!maceAttacked && target != null && target.method_5805()) {
-                    maceAttacked = AutoMace.executeComboHit(target);
-                }
-
-                if (maceAttacked) {
+            case SELECT_MACE -> {
+                if (target == null || !target.method_5805()) { resetState(); return; }
+                if (AutoMace.selectComboMace()) {
+                    stage = Stage.REEL_AND_MACE;
+                    stageTicks = 0;
+                } else if (stageTicks >= 40) {
                     resetState();
                 }
+            }
+            case REEL_AND_MACE -> {
+                if (!maceAttacked && target != null && target.method_5805() && stageTicks >= 1) {
+                    maceAttacked = AutoMace.executeComboHit(target);
+                }
+                if (maceAttacked) resetState();
+                else if (stageTicks >= 40) resetState();
             }
             default -> resetState();
         }
@@ -149,6 +158,14 @@ public final class RodCombo extends Module {
         return -1;
     }
 
+    private boolean isAimedAtTarget() {
+        if (target == null) return false;
+        float[] desired = ModuleUtils.getRotations(mc.field_1724.method_33571(), target.method_33571());
+        float yawError = Math.abs(class_3532.method_15393(desired[0] - RotationManager.getServerYaw()));
+        float pitchError = Math.abs(desired[1] - RotationManager.getServerPitch());
+        return yawError <= 3.5f && pitchError <= 3.5f;
+    }
+
     private void useMainHand() {
         mc.field_1761.method_2919(mc.field_1724, class_1268.field_5808);
         mc.field_1724.method_6104(class_1268.field_5808);
@@ -156,7 +173,7 @@ public final class RodCombo extends Module {
 
     private double getRange() {
         Setting setting = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Range");
-        return setting != null ? setting.getValDouble() : 6.5d;
+        return setting != null ? setting.getValDouble() : 20.0d;
     }
 
     private double getFallThreshold() {
