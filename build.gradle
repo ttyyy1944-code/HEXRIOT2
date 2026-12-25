@@ -14,10 +14,10 @@ repositories {
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
 
-    // The source code currently uses Fabric Intermediary identifiers (class_*, method_*, field_*).
-    // The generated identity layer keeps those identifiers as the development namespace.
+    // Sources use Intermediary identifiers. Keep the development namespace identical
+    // to Intermediary, then let Loom remap the compiled mod for Fabric runtime.
     mappings loom.layered {
-        mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+        mappings "net.fabricmc:intermediary:${minecraft_version}:v2"
         mappings file("/tmp/intermediary-identity.tiny")
     }
 
