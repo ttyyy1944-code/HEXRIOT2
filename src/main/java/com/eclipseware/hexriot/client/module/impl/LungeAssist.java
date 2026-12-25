@@ -7,6 +7,7 @@ import com.eclipseware.hexriot.client.setting.Setting;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.class_1657;
+import net.minecraft.class_3966;
 import net.minecraft.class_1799;
 import net.minecraft.class_1887;
 import net.minecraft.class_2868;
@@ -90,6 +91,12 @@ public class LungeAssist extends Module {
     public void onDisable() {
         this.needsSwapBack = false;
         this.waitingForApex = false;
+    }
+
+    private void attackTarget() {
+        if (mc.field_1761 != null && mc.field_1765 instanceof class_3966 hit) {
+            mc.field_1761.method_2918(mc.field_1724, hit.method_17782());
+        }
     }
 
     private int findLungeSpear(class_1657 player) {
