@@ -12,8 +12,8 @@ import net.minecraft.class_1802;
 import net.minecraft.class_2246;
 import net.minecraft.class_2338;
 import net.minecraft.class_2350;
+import net.minecraft.class_238;
 import net.minecraft.class_239;
-import net.minecraft.class_243;
 import net.minecraft.class_3965;
 import net.minecraft.class_7923;
 
@@ -23,8 +23,8 @@ import net.minecraft.class_7923;
  */
 @Environment(EnvType.CLIENT)
 public final class CrystalThrow extends Module {
-    private boolean wasUsePressed;
     private class_2338 targetPos;
+    private int deferredRevertSlot = -1;
 
     public CrystalThrow() {
         super("CrystalThrow", Category.Crystal, "Hold right-click with a sword to rapidly place and detonate end crystals.");
@@ -32,8 +32,8 @@ public final class CrystalThrow extends Module {
 
     @Override
     public void onEnable() {
-        wasUsePressed = false;
         targetPos = null;
+        deferredRevertSlot = -1;
     }
 
     @Override
@@ -44,8 +44,13 @@ public final class CrystalThrow extends Module {
             return;
         }
 
+        // Restore the server-side hotbar selection one tick after crystal placement.
+        if (deferredRevertSlot != -1) {
+            ModuleUtils.setServerSlot(deferredRevertSlot);
+            deferredRevertSlot = -1;
+        }
+
         boolean usePressed = mc.field_1690.field_1904.method_1436();
-        wasUsePressed = usePressed;
         if (!usePressed || mc.field_1755 != null || !isSwordInMainHand()) {
             targetPos = null;
             return;
@@ -75,19 +80,12 @@ public final class CrystalThrow extends Module {
 
             int crystalSlot = ModuleUtils.findItemInHotbar(class_1802.field_8301);
             if (crystalSlot < 0) return;
+
             int originalSlot = ModuleUtils.getSelectedSlot();
-            try {
-                ModuleUtils.switchToSlot(crystalSlot);
-                class_243 hitPos = new class_243(
-                        pos.method_10263() + 0.5d,
-                        pos.method_10264() + 1.0d,
-                        pos.method_10260() + 0.5d);
-                class_3965 crystalHit = new class_3965(hitPos, class_2350.field_11036, pos, false);
-                mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, crystalHit);
-                mc.field_1724.method_6104(class_1268.field_5808);
-            } finally {
-                ModuleUtils.switchToSlot(originalSlot);
-            }
+            // Use the same server-slot + placement path already used by CrystalAura.
+            ModuleUtils.setServerSlot(crystalSlot);
+            ModuleUtils.placeBlockPacket(pos, class_2350.field_11036);
+            deferredRevertSlot = originalSlot;
             return;
         }
 
@@ -108,7 +106,7 @@ public final class CrystalThrow extends Module {
 
     private class_1511 findCrystal(class_2338 pos) {
         for (class_1511 crystal : mc.field_1687.method_18467(class_1511.class,
-                new net.minecraft.class_238(
+                new class_238(
                         pos.method_10263(), pos.method_10264() + 1.0d, pos.method_10260(),
                         pos.method_10263() + 1.0d, pos.method_10264() + 3.0d, pos.method_10260() + 1.0d))) {
             if (crystal.method_24515().equals(pos.method_10084())) return crystal;
@@ -124,8 +122,11 @@ public final class CrystalThrow extends Module {
     }
 
     private void resetCycle() {
-        wasUsePressed = false;
         targetPos = null;
+        if (deferredRevertSlot != -1) {
+            ModuleUtils.setServerSlot(deferredRevertSlot);
+            deferredRevertSlot = -1;
+        }
     }
 
     @Override
