@@ -221,7 +221,7 @@ public class Backtrack extends Module {
             if (i < 1000 && (queued = PACKET_QUEUE.peek()) != null) {
                 if (!latencyOnly || queued.timestamp <= 0 || queued.timestamp + LATENCY_TIMER.get() < System.currentTimeMillis()) {
                     try {
-                        queued.packet.method_65081(mc.field_1724.field_3944);
+                        ((class_2596) queued.packet).method_65081(mc.field_1724.field_3944);
                     } catch (Throwable th) {
                     }
                     PACKET_QUEUE.poll();
