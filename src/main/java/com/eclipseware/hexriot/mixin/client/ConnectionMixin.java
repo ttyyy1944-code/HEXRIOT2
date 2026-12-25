@@ -60,7 +60,7 @@ public class ConnectionMixin {
                     double px = movePacket.method_12269(mc.field_1724.method_23317());
                     double py = movePacket.method_12268(mc.field_1724.method_23318());
                     double pz = movePacket.method_12274(mc.field_1724.method_23321());
-                    class_2828.class_2830 class_2829Var = null;
+                    class_2828 class_2829Var = null;
                     boolean isRot = movePacket.method_36172();
                     boolean isPos = movePacket.method_36171();
                     boolean rotChanged = Math.abs(yaw - lastSentYaw) >= 0.05f || Math.abs(pitch - lastSentPitch) >= 0.05f;
@@ -88,7 +88,7 @@ public class ConnectionMixin {
                     if (class_2829Var != null) {
                         isSpoofing = true;
                         ci.cancel();
-                        ((class_2535) this).method_10743(class_2829Var);
+                        ((class_2535) (Object) this).method_10743(class_2829Var);
                         isSpoofing = false;
                         return;
                     }
