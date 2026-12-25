@@ -25,6 +25,7 @@ public final class RodCombo extends Module {
         IDLE,
         CAST_ROD,
         WAIT_HOOK,
+        RETRY_CAST,
         REEL_AND_MACE
     }
 
@@ -85,6 +86,18 @@ public final class RodCombo extends Module {
                 if (attachedToTarget) {
                     useMainHand(); // reel in while the hook is attached
                     stage = Stage.REEL_AND_MACE;
+                    stageTicks = 0;
+                } else if (stageTicks >= 20) {
+                    // Retrieve a missed cast, then automatically cast again.
+                    useMainHand();
+                    stage = Stage.RETRY_CAST;
+                    stageTicks = 0;
+                }
+            }
+            case RETRY_CAST -> {
+                if (stageTicks >= 3) {
+                    useMainHand();
+                    stage = Stage.WAIT_HOOK;
                     stageTicks = 0;
                 }
             }
