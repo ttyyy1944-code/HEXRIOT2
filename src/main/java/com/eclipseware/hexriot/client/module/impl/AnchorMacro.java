@@ -69,7 +69,7 @@ public class AnchorMacro extends Module {
             return;
         }
         if (this.targetAnchorPos == null) {
-            class_3965 class_3965Var = mc.field_1765;
+            class_3965 class_3965Var = mc.field_1765 instanceof class_3965 hit ? hit : null;
             if (class_3965Var != null && class_3965Var.method_17783() == class_239.class_240.field_1332) {
                 this.targetAnchorPos = class_3965Var.method_17777().method_10093(class_3965Var.method_17780());
             } else {
@@ -107,7 +107,7 @@ public class AnchorMacro extends Module {
             ModuleUtils.switchToSlot(anchorSlot);
             class_2350 approachFace = class_2350.field_11036;
             class_2338 supportPos = this.targetAnchorPos.method_10074();
-            class_3965 class_3965Var2 = mc.field_1765;
+            class_3965 class_3965Var2 = mc.field_1765 instanceof class_3965 hit ? hit : null;
             if (class_3965Var2 instanceof class_3965) {
                 class_3965 bhr = class_3965Var2;
                 approachFace = bhr.method_17780();
