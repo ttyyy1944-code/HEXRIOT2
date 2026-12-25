@@ -183,6 +183,7 @@ public class HexRiotClient implements ClientModInitializer {
         this.moduleManager.modules.add(lungeAssist);
         this.moduleManager.modules.add(rodCombo);
         this.moduleManager.modules.add(autoMace);
+        this.moduleManager.modules.add(waterClutch);
         this.moduleManager.modules.add(pearlCatch);
         this.moduleManager.modules.add(jumpReset);
         this.moduleManager.modules.add(autoClicker);
