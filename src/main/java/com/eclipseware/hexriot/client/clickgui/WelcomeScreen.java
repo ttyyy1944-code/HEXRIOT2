@@ -60,6 +60,7 @@ public class WelcomeScreen extends class_437 {
         float animation = Math.min(1.0f, (System.currentTimeMillis() - this.pageStartedAt) / 420.0f);
         int slide = (int) ((1.0f - animation) * 18.0f);
         context.method_25294(0, 0, width, height, new Color(9, 11, 19).getRGB());
+        drawAmbientEffects(context, width, height);
         context.method_25294(0, 0, width, 3, ACCENT);
         context.method_25294(0, height - 3, width, height, new Color(29, 22, 54).getRGB());
 
@@ -77,49 +78,51 @@ public class WelcomeScreen extends class_437 {
         drawButton(context, nextLabel, width - 160, height - 42, width - 24, height - 16, mouseX, mouseY);
     }
 
+    private void drawAmbientEffects(class_332 context, int width, int height) {
+        long elapsed = System.currentTimeMillis();
+        for (int i = 0; i < 12; i++) {
+            double phase = (elapsed * 0.00035) + (i * 1.73);
+            int x = (int) Math.floor((i * 113.0 + elapsed * (0.008 + (i % 3) * 0.002)) % Math.max(1, width));
+            int baseY = 35 + (i * 67) % Math.max(1, height - 70);
+            int y = baseY + (int) (Math.sin(phase) * 9.0);
+            int alpha = 24 + (int) ((Math.sin(phase) + 1.0) * 17.0);
+            context.method_25294(x, y, x + 2, y + 2, new Color(75, 155, 255, alpha).getRGB());
+        }
+        int scanY = 12 + (int) ((elapsed / 24L) % Math.max(1, height - 24));
+        context.method_25294(0, scanY, width, scanY + 1, new Color(55, 145, 255, 13).getRGB());
+    }
+
     private void drawIntro(class_332 context, int width, int height, int slide, float animation) {
-        long now = System.currentTimeMillis();
-        float pulse = (float) (0.5 + 0.5 * Math.sin(now / 430.0));
         int centerX = width / 2;
         int centerY = height / 2;
-        int glowAlpha = 28 + (int) (42.0f * pulse);
+        long elapsed = System.currentTimeMillis() - this.pageStartedAt;
+        float pulse = (float) ((Math.sin(elapsed * 0.004) + 1.0) * 0.5);
+        int glowAlpha = 12 + (int) (pulse * 15.0f);
+        int left = centerX - 190;
+        int top = centerY - 110 + slide;
 
-        // Subtle animated particles with deterministic positions and no extra render state.
-        for (int i = 0; i < 12; i++) {
-            int particleX = (i * 83 + (int) (now / (18 + (i % 4) * 5)) + width) % Math.max(1, width);
-            int particleY = (i * 47 + (int) (now / (30 + (i % 3) * 9)) + height) % Math.max(1, height);
-            int particleAlpha = 24 + (int) (30.0f * pulse);
-            context.method_25294(particleX, particleY, particleX + 2, particleY + 2,
-                    new Color(55, 145, 255, particleAlpha).getRGB());
-        }
-
-        context.method_25294(centerX - 194, centerY - 114, centerX + 194, centerY + 114,
-                new Color(8, 18, 34, 242).getRGB());
-        context.method_25294(centerX - 194, centerY - 114, centerX + 194, centerY - 111, ACCENT);
-        context.method_25294(centerX - 194, centerY - 114, centerX - 191, centerY + 114,
-                new Color(55, 145, 255, glowAlpha).getRGB());
-        context.method_25294(centerX + 191, centerY - 114, centerX + 194, centerY + 114,
-                new Color(55, 145, 255, glowAlpha).getRGB());
+        context.method_25294(left - 5, top - 5, centerX + 195, centerY + 115 + slide,
+                new Color(35, 115, 235, glowAlpha).getRGB());
+        context.method_25294(left, top, centerX + 190, centerY + 110 + slide, PANEL);
+        context.method_25294(left, top, centerX + 190, top + 3, ACCENT);
 
         int alpha = (int) (255.0f * animation);
         int accentWidth = (int) (220.0f * animation);
-        context.method_25294(centerX - (accentWidth / 2), centerY - 32,
-                centerX + (accentWidth / 2), centerY - 30, new Color(55, 145, 255, alpha).getRGB());
-        int pulseWidth = 150 + (int) (24.0f * pulse);
-        context.method_25294(centerX - (pulseWidth / 2), centerY + 94,
-                centerX + (pulseWidth / 2), centerY + 95,
-                new Color(55, 145, 255, glowAlpha).getRGB());
+        int lineY = centerY - 30 + slide;
+        context.method_25294(centerX - (accentWidth / 2), lineY,
+                centerX + (accentWidth / 2), lineY + 2,
+                new Color(55, 145, 255, alpha).getRGB());
 
         FontUtils.drawCenteredString(context, "HEXRIOT", centerX, centerY - 54 + slide,
                 new Color(255, 255, 255, alpha).getRGB());
         FontUtils.drawCenteredString(context, "Bienvenido a tu cliente", centerX, centerY - 22 + slide,
                 new Color(75, 165, 255, alpha).getRGB());
         FontUtils.drawCenteredString(context, "Una visita rapida por sus categorias y modulos",
-                centerX, centerY + 18, new Color(205, 207, 220, alpha).getRGB());
+                centerX, centerY + 18 + slide, new Color(205, 207, 220, alpha).getRGB());
         FontUtils.drawCenteredString(context, this.categories.size() + " categorias  |  " + getModuleCount() + " modulos",
-                centerX, centerY + 48, new Color(175, 190, 215, alpha).getRGB());
+                centerX, centerY + 48 + slide, new Color(155, 178, 210, alpha).getRGB());
         FontUtils.drawCenteredString(context, "Pulsa Siguiente para comenzar",
-                centerX, centerY + 78, new Color(175, 190, 215, alpha).getRGB());
+                centerX, centerY + 78 + slide, new Color(155, 158, 177, alpha).getRGB());
     }
 
     private void drawCategory(class_332 context, int mouseX, int mouseY, int width, int height, int slide) {
