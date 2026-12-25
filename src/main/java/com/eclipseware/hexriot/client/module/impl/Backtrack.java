@@ -8,10 +8,7 @@ import com.eclipseware.hexriot.client.utils.FriendManager;
 import com.eclipseware.hexriot.client.utils.RenderUtils;
 import com.eclipseware.hexriot.client.utils.cheat.TimerUtil;
 import java.awt.Color;
-import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
 import java.lang.reflect.Method;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -258,40 +255,8 @@ public class Backtrack extends Module {
         }
     }
 
-    /* JADX INFO: loaded from: hexriot-1-.jar:com/eclipseware/hexriot/client/module/impl/Backtrack$QueuedPacket.class */
     @Environment(EnvType.CLIENT)
-    public static final class QueuedPacket extends Record {
-        private final class_2596<?> packet;
-        private final long timestamp;
-
-        public QueuedPacket(class_2596<?> packet, long timestamp) {
-            this.packet = packet;
-            this.timestamp = timestamp;
-        }
-
-        @Override // java.lang.Record
-        public final String toString() {
-            return (String) ObjectMethods.bootstrap(MethodHandles.lookup(), "toString", MethodType.methodType(String.class, QueuedPacket.class), QueuedPacket.class, "packet;timestamp", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/Backtrack$QueuedPacket;->packet:Lnet/minecraft/class_2596;", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/Backtrack$QueuedPacket;->timestamp:J").dynamicInvoker().invoke(this) /* invoke-custom */;
-        }
-
-        @Override // java.lang.Record
-        public final int hashCode() {
-            return (int) ObjectMethods.bootstrap(MethodHandles.lookup(), "hashCode", MethodType.methodType(Integer.TYPE, QueuedPacket.class), QueuedPacket.class, "packet;timestamp", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/Backtrack$QueuedPacket;->packet:Lnet/minecraft/class_2596;", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/Backtrack$QueuedPacket;->timestamp:J").dynamicInvoker().invoke(this) /* invoke-custom */;
-        }
-
-        @Override // java.lang.Record
-        public final boolean equals(Object o) {
-            return (boolean) ObjectMethods.bootstrap(MethodHandles.lookup(), "equals", MethodType.methodType(Boolean.TYPE, QueuedPacket.class, Object.class), QueuedPacket.class, "packet;timestamp", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/Backtrack$QueuedPacket;->packet:Lnet/minecraft/class_2596;", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/Backtrack$QueuedPacket;->timestamp:J").dynamicInvoker().invoke(this, o) /* invoke-custom */;
-        }
-
-        public class_2596<?> packet() {
-            return this.packet;
-        }
-
-        public long timestamp() {
-            return this.timestamp;
-        }
-    }
+    public record QueuedPacket(class_2596<?> packet, long timestamp) {}
 
     public void onAttack(class_1297 entity) {
         this.lastAttackTime = System.currentTimeMillis();
