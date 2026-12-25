@@ -16,6 +16,7 @@ import net.minecraft.class_1799;
 import net.minecraft.class_1802;
 import net.minecraft.class_1887;
 import net.minecraft.class_239;
+import net.minecraft.class_3966;
 import net.minecraft.class_5321;
 import net.minecraft.class_6880;
 
@@ -104,7 +105,7 @@ public class AutoMace extends Module {
             return;
         }
         if (mc.field_1765 != null && mc.field_1765.method_17783() == class_239.class_240.field_1331) {
-            class_1297VarMethod_17782 = mc.field_1765.method_17782();
+            class_1297VarMethod_17782 = ((class_3966) mc.field_1765).method_17782();
         } else {
             class_1297VarMethod_17782 = null;
         }
