@@ -100,19 +100,19 @@ public final class RodCombo extends Module {
                 boolean attachedToTarget = hook != null && hook.method_26957() == target;
                 // Never continue to the mace unless the hook actually catches this target.
                 if (attachedToTarget) {
-                    useMainHand(); // reel in while the hook is attached
+                    useRodHand(); // reel in while the hook is attached
                     stage = Stage.SELECT_MACE;
                     stageTicks = 0;
                 } else if (stageTicks >= 40) {
                     // Retrieve a missed cast, then automatically cast again.
-                    useMainHand();
+                    useRodHand();
                     stage = Stage.RETRY_CAST;
                     stageTicks = 0;
                 }
             }
             case RETRY_CAST -> {
                 if (stageTicks >= 3) {
-                    useMainHand();
+                    useRodHand();
                     stage = Stage.WAIT_HOOK;
                     stageTicks = 0;
                 }
