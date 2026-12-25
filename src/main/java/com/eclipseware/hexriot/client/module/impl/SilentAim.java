@@ -68,9 +68,10 @@ public class SilentAim extends Module {
         Setting fovSetting = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "FOV");
         double range = rangeSetting != null ? rangeSetting.getValDouble() : 4.5d;
         double maxFov = fovSetting != null ? fovSetting.getValDouble() : 120.0d;
-        class_746 class_746Var = null;
+        class_1657 class_746Var = null;
         double bestAngle = maxFov / 2.0d;
-        for (class_746 class_746Var2 : mc.field_1687.method_18112()) {
+        for (class_1297 entity : mc.field_1687.method_18112()) {
+            if (!(entity instanceof class_1657 class_746Var2)) continue;
             if (class_746Var2 != mc.field_1724 && class_746Var2.method_5805() && (class_746Var2 instanceof class_1309) && mc.field_1724.method_5739(class_746Var2) <= range && isValidTarget(class_746Var2)) {
                 class_238 box = class_746Var2.method_5829();
                 class_243 aimPoint = new class_243(box.method_1005().field_1352, box.method_1005().field_1351, box.method_1005().field_1350);
