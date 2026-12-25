@@ -38,46 +38,57 @@ jobs:
         with:
           gradle-version: "9.9.4"
 
-      # Build an identity mapping layer: source and target both retain Intermediary names.
+      # Build an Intermediary -> named identity layer. The source files use class_*/method_*/field_*.
       - name: Prepare Intermediary identity mappings
-        env:
-          YARN_MAPPINGS: ${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}
         run: |
           set -euo pipefail
-          curl -fsSL "https://maven.fabricmc.net/net/fabricmc/yarn/${YARN_MAPPINGS}/yarn-${YARN_MAPPINGS}-v2.jar" -o /tmp/yarn-mappings.jar
+          curl -fsSL "https://maven.fabricmc.net/net/fabricmc/intermediary/${{ vars.MINECRAFT_VERSION || '1.21.11' }}/intermediary-${{ vars.MINECRAFT_VERSION || '1.21.11' }}-v2.jar" -o /tmp/intermediary.jar
           python3 - <<'PY'
+          import re
           import zipfile
 
-          with zipfile.ZipFile("/tmp/yarn-mappings.jar") as jar:
+          with zipfile.ZipFile("/tmp/intermediary.jar") as jar:
               candidates = [name for name in jar.namelist() if name.endswith("mappings.tiny")]
               if len(candidates) != 1:
                   raise SystemExit(f"Expected one mappings.tiny, found: {candidates}")
-              data = jar.read(candidates[0]).decode("utf-8")
+              lines = jar.read(candidates[0]).decode("utf-8").splitlines()
 
-          output = []
-          changed = 0
-          for line in data.splitlines():
+          if not lines or lines[0].split("\t")[:4] != ["tiny", "2", "0", "official"]:
+              raise SystemExit(f"Unexpected Intermediary Tiny header: {lines[0] if lines else '<empty>'}")
+
+          official_to_intermediary = {}
+          for line in lines[1:]:
               parts = line.split("\t")
-              indent = len(line) - len(line.lstrip("\t"))
-              kind_index = indent
-              if len(parts) > kind_index and parts[kind_index] in ("c", "f", "m"):
-                  # Tiny v2 class rows: c <official> <intermediary> <named>
-                  # Tiny v2 member rows: TAB f|m <descriptor> <intermediary> <named>
-                  intermediary_index = indent + 2 if indent == 0 else indent + 2
-                  named_index = intermediary_index + 1
-                  if len(parts) > named_index and parts[named_index] != parts[intermediary_index]:
-                      parts[named_index] = parts[intermediary_index]
-                      changed += 1
-                  line = "\t".join(parts)
-              output.append(line)
+              if parts[0] == "c" and len(parts) >= 3:
+                  official_to_intermediary[parts[1]] = parts[2]
 
-          if not output or not output[0].startswith("tiny\t2"):
-              raise SystemExit("Downloaded mappings are not Tiny v2")
-          if changed == 0:
-              raise SystemExit("Identity mapping generation changed no entries")
+          def remap_descriptor(descriptor):
+              return re.sub(
+                  r"L([^;]+);",
+                  lambda match: "L" + official_to_intermediary.get(match.group(1), match.group(1)) + ";",
+                  descriptor
+              )
+
+          output = ["tiny\t2\t0\tintermediary\tnamed"]
+          class_count = member_count = 0
+          for line in lines[1:]:
+              parts = line.split("\t")
+              if parts[0] == "c" and len(parts) >= 3:
+                  intermediary_name = parts[2]
+                  output.append("c\t" + intermediary_name + "\t" + intermediary_name)
+                  class_count += 1
+              elif len(parts) >= 5 and parts[0] == "" and parts[1] in ("f", "m"):
+                  descriptor = remap_descriptor(parts[2])
+                  intermediary_name = parts[4]
+                  output.append("\t" + parts[1] + "\t" + descriptor + "\t" + intermediary_name + "\t" + intermediary_name)
+                  member_count += 1
+
+          if class_count == 0 or member_count == 0:
+              raise SystemExit(f"Identity mapping incomplete: classes={class_count}, members={member_count}")
+
           with open("/tmp/intermediary-identity.tiny", "w", encoding="utf-8", newline="\n") as file:
               file.write("\n".join(output) + "\n")
-          print(f"Generated identity overrides for {changed} mapping entries")
+          print(f"Generated Intermediary identity mappings: {class_count} classes, {member_count} members")
           PY
 
       - name: Build remapped mod JAR
