@@ -55,7 +55,8 @@ public class Tracers extends Module {
             startY = playerPos.y;
         }
         Color themeColor = RenderUtils.getThemeAccentColor();
-        for (class_746 class_746Var : mc.field_1687.method_18112()) {
+        for (class_1297 entity : mc.field_1687.method_18112()) {
+            if (!(entity instanceof class_1309 class_746Var)) continue;
             if (class_746Var != mc.field_1724 && class_746Var.method_5805()) {
                 boolean isPlayer = class_746Var instanceof class_1657;
                 boolean isMob = class_746Var instanceof class_1308;
