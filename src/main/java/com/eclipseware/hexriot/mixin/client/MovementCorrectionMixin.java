@@ -25,7 +25,7 @@ public class MovementCorrectionMixin {
     private void onAiStepHead(CallbackInfo ci) {
         this.eclipseWasCorrecting = false;
         if (RotationManager.isMovementCorrection() && RotationManager.isActive()) {
-            class_746 player = (class_746) this;
+            class_746 player = (class_746) (Object) this;
             this.eclipseSavedYRot = player.method_36454();
             this.eclipseWasCorrecting = true;
             player.method_36456(RotationManager.getServerYaw());
@@ -35,7 +35,7 @@ public class MovementCorrectionMixin {
     @Inject(method = {"method_6007"}, at = {@At("RETURN")})
     private void onAiStepReturn(CallbackInfo ci) {
         if (this.eclipseWasCorrecting) {
-            class_746 player = (class_746) this;
+            class_746 player = (class_746) (Object) this;
             player.method_36456(this.eclipseSavedYRot);
             this.eclipseWasCorrecting = false;
         }
