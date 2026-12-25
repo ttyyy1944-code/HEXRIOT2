@@ -1,6 +1,8 @@
 package com.eclipseware.hexriot.client.module.impl;
 
+import com.eclipseware.hexriot.client.HexRiotClient;
 import com.eclipseware.hexriot.client.module.Category;
+import com.eclipseware.hexriot.client.setting.Setting;
 import com.eclipseware.hexriot.client.module.Module;
 import com.eclipseware.hexriot.client.utils.ModuleUtils;
 import com.eclipseware.hexriot.client.utils.RotationManager;
@@ -53,7 +55,9 @@ public final class WaterClutch extends Module {
             }
             return;
         }
-        if (mc.field_1724.method_18798().field_1351 > -0.55d) return;
+        Setting trigger = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Trigger Fall Speed");
+        double triggerSpeed = trigger != null ? trigger.getValDouble() : 0.55d;
+        if (mc.field_1724.method_18798().field_1351 > -triggerSpeed) return;
         if (waterSlot < 0) waterSlot = findItem("water_bucket");
         if (waterSlot < 0) return;
         if (originalSlot < 0) originalSlot = ModuleUtils.getSelectedSlot();
