@@ -8,6 +8,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.class_1657;
 import net.minecraft.class_239;
+import net.minecraft.class_3966;
 import net.minecraft.class_2561;
 import net.minecraft.class_746;
 import org.lwjgl.glfw.GLFW;
@@ -24,7 +25,6 @@ public class FriendProtector extends Module {
 
     @Override // com.eclipseware.hexriot.client.module.Module
     public void onTick() {
-        class_746 class_746Var;
         if (mc.field_1724 == null || mc.field_1687 == null) {
             return;
         }
@@ -43,10 +43,8 @@ public class FriendProtector extends Module {
             return;
         }
         boolean midDown = GLFW.glfwGetMouseButton(window, 2) == 1;
-        if (midDown && !this.wasMidDown && mc.field_1765 != null && mc.field_1765.method_17783() == class_239.class_240.field_1331) {
-            class_746 class_746VarMethod_17782 = mc.field_1765.method_17782();
-            if ((class_746VarMethod_17782 instanceof class_1657) && (class_746Var = (class_1657) class_746VarMethod_17782) != mc.field_1724) {
-                String name = class_746Var.method_7334().name();
+        if (midDown && !this.wasMidDown && mc.field_1765 instanceof class_3966 hit && hit.method_17782() instanceof class_1657 player && player != mc.field_1724) {
+                String name = player.method_7334().name();
                 FriendManager.toggleFriend(name);
                 if (mc.field_1724 != null) {
                     String action = FriendManager.isFriend(name) ? "§aAdded" : "§cRemoved";
