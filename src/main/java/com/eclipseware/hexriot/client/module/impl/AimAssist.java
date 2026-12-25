@@ -213,7 +213,8 @@ public class AimAssist extends Module {
         double maxFov = fovSetting != null ? fovSetting.getValDouble() : 120.0d;
         class_1657 class_1657Var = null;
         double bestAngle = maxFov / 2.0d;
-        for (class_1657 class_1657Var2 : mc.field_1687.method_18112()) {
+        for (class_1297 entity : mc.field_1687.method_18112()) {
+            if (!(entity instanceof class_1657 class_1657Var2)) continue;
             if (class_1657Var2 != mc.field_1724 && class_1657Var2.method_5805() && (class_1657Var2 instanceof class_1309) && mc.field_1724.method_5739(class_1657Var2) <= range) {
                 if (class_1657Var2 instanceof class_1657) {
                     class_1657 p = class_1657Var2;
