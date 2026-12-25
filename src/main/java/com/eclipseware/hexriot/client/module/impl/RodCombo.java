@@ -5,6 +5,7 @@ import com.eclipseware.hexriot.client.module.Category;
 import com.eclipseware.hexriot.client.module.Module;
 import com.eclipseware.hexriot.client.setting.Setting;
 import com.eclipseware.hexriot.client.utils.ModuleUtils;
+import com.eclipseware.hexriot.client.utils.RotationManager;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.class_1268;
@@ -64,6 +65,8 @@ public final class RodCombo extends Module {
             previousSlot = mc.field_1724.method_31548().method_67532();
             target = candidate;
             maceAttacked = false;
+            float[] rotations = ModuleUtils.getRotations(mc.field_1724.method_33571(), candidate.method_33571());
+            RotationManager.keepRotated(rotations[0], rotations[1], 180.0f, false);
             ModuleUtils.switchToSlot(rodSlot);
             stage = Stage.CAST_ROD;
             stageTicks = 0;
@@ -75,6 +78,10 @@ public final class RodCombo extends Module {
 
         switch (stage) {
             case CAST_ROD -> {
+                if (target == null || !target.method_5805()) { resetState(); return; }
+                float[] rotations = ModuleUtils.getRotations(mc.field_1724.method_33571(), target.method_33571());
+                RotationManager.keepRotated(rotations[0], rotations[1], 180.0f, false);
+                if (!RotationManager.isAtTarget()) return;
                 useMainHand();
                 stage = Stage.WAIT_HOOK;
                 stageTicks = 0;
@@ -102,17 +109,8 @@ public final class RodCombo extends Module {
                 }
             }
             case REEL_AND_MACE -> {
-                int maceSlot = findHotbarItem(class_1802.field_49814);
-                if (maceSlot == -1) {
-                    return;
-                }
-
-                ModuleUtils.switchToSlot(maceSlot);
-                if (!maceAttacked && target != null && target.method_5805()
-                        && mc.field_1724.method_7261(0.0f) >= 0.95f) {
-                    mc.field_1761.method_2918(mc.field_1724, target);
-                    mc.field_1724.method_6104(class_1268.field_5808);
-                    maceAttacked = true;
+                if (!maceAttacked && target != null && target.method_5805()) {
+                    maceAttacked = AutoMace.executeComboHit(target);
                 }
 
                 if (maceAttacked) {
@@ -173,6 +171,7 @@ public final class RodCombo extends Module {
         maceAttacked = false;
         target = null;
         comboRunning = false;
+        RotationManager.requestReturn();
     }
 
     @Override
