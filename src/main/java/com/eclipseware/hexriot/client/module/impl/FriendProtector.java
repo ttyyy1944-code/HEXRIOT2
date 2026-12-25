@@ -37,20 +37,20 @@ public class FriendProtector extends Module {
                     break;
                 }
             }
-        } catch (Exception e) {
+        } catch (Exception ignored) {
         }
         if (window == 0) {
             return;
         }
         boolean midDown = GLFW.glfwGetMouseButton(window, 2) == 1;
-        if (midDown && !this.wasMidDown && mc.field_1765 instanceof class_3966 hit && hit.method_17782() instanceof class_1657 player && player != mc.field_1724) {
-                String name = player.method_7334().name();
-                FriendManager.toggleFriend(name);
-                if (mc.field_1724 != null) {
-                    String action = FriendManager.isFriend(name) ? "§aAdded" : "§cRemoved";
-                    mc.field_1724.method_7353(class_2561.method_43470("§d[Friends] " + action + " §f" + name), false);
-                }
-            }
+        if (midDown && !this.wasMidDown
+                && mc.field_1765 instanceof class_3966 hit
+                && hit.method_17782() instanceof class_1657 player
+                && player != mc.field_1724) {
+            String name = player.method_7334().name();
+            FriendManager.toggleFriend(name);
+            String action = FriendManager.isFriend(name) ? "§aAdded" : "§cRemoved";
+            mc.field_1724.method_7353(class_2561.method_43470("§d[Friends] " + action + " §f" + name), false);
         }
         this.wasMidDown = midDown;
     }
