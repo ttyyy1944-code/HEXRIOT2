@@ -72,6 +72,7 @@ import com.eclipseware.hexriot.client.module.impl.Triggerbot;
 import com.eclipseware.hexriot.client.module.impl.WTap;
 import com.eclipseware.hexriot.client.module.impl.Weapons;
 import com.eclipseware.hexriot.client.module.impl.WaterClutch;
+import com.eclipseware.hexriot.client.module.impl.WebThrow;
 import com.eclipseware.hexriot.client.module.impl.Xray;
 import com.eclipseware.hexriot.client.setting.ConfigManager;
 import com.eclipseware.hexriot.client.setting.Setting;
@@ -131,6 +132,7 @@ public class HexRiotClient implements ClientModInitializer {
         Module lungeAssist = new LungeAssist();
         Module rodCombo = new RodCombo();
         Module waterClutch = new WaterClutch();
+        Module webThrow = new WebThrow();
         Module autoMace = new AutoMace();
         Module pearlCatch = new PearlCatch();
         Module jumpReset = new JumpReset();
@@ -184,6 +186,7 @@ public class HexRiotClient implements ClientModInitializer {
         this.moduleManager.modules.add(rodCombo);
         this.moduleManager.modules.add(autoMace);
         this.moduleManager.modules.add(waterClutch);
+        this.moduleManager.modules.add(webThrow);
         this.moduleManager.modules.add(pearlCatch);
         this.moduleManager.modules.add(jumpReset);
         this.moduleManager.modules.add(autoClicker);
