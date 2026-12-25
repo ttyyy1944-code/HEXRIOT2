@@ -38,12 +38,10 @@ jobs:
         with:
           gradle-version: "9.9.4"
 
+      # Loom's override flag writes the migrated sources back to src/main/java.
+      # Do not copy remappedSrc when using this flag.
       - name: Migrate intermediary source names to Yarn
-        run: |
-          gradle --no-daemon migrateMappings --input "src/main/java" --mappings "${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}" --overrideInputsIHaveABackup
-          test -d remappedSrc
-          rm -rf src/main/java
-          mv remappedSrc src/main/java
+        run: gradle --no-daemon migrateMappings --mappings "${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}" --overrideInputsIHaveABackup
 
       - name: Build remapped mod JAR
         run: gradle --no-daemon clean build
