@@ -24,13 +24,16 @@ public class ConfigManager {
     private static final File CONFIG_FILE = new File(DIR, "config.enc");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static boolean welcomeCompleted;
+    private static int welcomeVersion;
+    private static final int CURRENT_WELCOME_VERSION = 2;
 
     public static boolean hasCompletedWelcome() {
-        return welcomeCompleted;
+        return welcomeCompleted && welcomeVersion >= CURRENT_WELCOME_VERSION;
     }
 
     public static void markWelcomeCompleted() {
         welcomeCompleted = true;
+        welcomeVersion = CURRENT_WELCOME_VERSION;
         save();
     }
 
@@ -149,6 +152,7 @@ public class ConfigManager {
         }
         json.add("Modules", modulesArray);
         json.addProperty("WelcomeCompleted", Boolean.valueOf(welcomeCompleted));
+        json.addProperty("WelcomeVersion", Integer.valueOf(welcomeVersion));
         try {
             String rawJson = GSON.toJson(json);
             String encrypted = CryptoUtils.encrypt(rawJson);
@@ -174,6 +178,7 @@ public class ConfigManager {
                 if (json.has("WelcomeCompleted")) {
                     welcomeCompleted = json.get("WelcomeCompleted").getAsBoolean();
                 }
+                welcomeVersion = json.has("WelcomeVersion") ? json.get("WelcomeVersion").getAsInt() : 0;
                 if (json.has("Modules")) {
                     JsonArray modulesArray = json.getAsJsonArray("Modules");
                     for (JsonElement elem : modulesArray) {
