@@ -8,6 +8,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.class_1268;
 import net.minecraft.class_1657;
+import net.minecraft.class_1297;
 import net.minecraft.class_746;
 
 /* JADX INFO: loaded from: hexriot-1-.jar:com/eclipseware/hexriot/client/module/impl/ShieldDrain.class */
@@ -27,7 +28,7 @@ public class ShieldDrain extends Module {
 
     @Override // com.eclipseware.hexriot.client.module.Module
     public void onTick() {
-        class_746 class_746Var;
+        class_1657 class_746Var;
         if (mc.field_1724 == null || mc.field_1687 == null) {
             return;
         }
@@ -48,9 +49,9 @@ public class ShieldDrain extends Module {
         Setting rangeSetting = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Range");
         double cps = cpsSetting != null ? cpsSetting.getValDouble() : 90.0d;
         double range = rangeSetting != null ? rangeSetting.getValDouble() : 4.0d;
-        class_746 class_746Var2 = null;
+        class_1657 class_746Var2 = null;
         double bestDist = range + 0.1d;
-        for (class_746 class_746Var3 : mc.field_1687.method_18112()) {
+        for (class_1297 class_746Var3 : mc.field_1687.method_18112()) {
             if ((class_746Var3 instanceof class_1657) && (class_746Var = (class_1657) class_746Var3) != mc.field_1724 && class_746Var.method_5805()) {
                 double dist = mc.field_1724.method_5739(class_746Var);
                 if (dist <= range && class_746Var.method_6039() && dist < bestDist) {
