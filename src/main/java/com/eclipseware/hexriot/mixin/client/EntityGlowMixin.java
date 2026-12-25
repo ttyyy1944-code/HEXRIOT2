@@ -27,12 +27,12 @@ public abstract class EntityGlowMixin {
             return;
         }
         if (mode.getValString().equals("Outline") || mode.getValString().equals("Hybrid")) {
-            class_746 class_746Var = (class_1297) this;
+            class_1297 entity = (class_1297) (Object) this;
             Setting showMobs = HexRiotClient.INSTANCE.settingsManager.getSettingByName(esp, "Show Mobs");
             boolean mobs = showMobs != null && showMobs.getValBoolean();
-            if ((class_746Var instanceof class_1657) && class_746Var != class_310.method_1551().field_1724) {
+            if ((entity instanceof class_1657) && entity != class_310.method_1551().field_1724) {
                 cir.setReturnValue(true);
-            } else if ((class_746Var instanceof class_1308) && mobs) {
+            } else if ((entity instanceof class_1308) && mobs) {
                 cir.setReturnValue(true);
             }
         }
@@ -46,12 +46,12 @@ public abstract class EntityGlowMixin {
             return;
         }
         if (mode.getValString().equals("Outline") || mode.getValString().equals("Hybrid")) {
-            class_746 class_746Var = (class_1297) this;
+            class_1297 entity = (class_1297) (Object) this;
             Setting showMobs = HexRiotClient.INSTANCE.settingsManager.getSettingByName(esp, "Show Mobs");
             boolean mobs = showMobs != null && showMobs.getValBoolean();
-            if ((class_746Var instanceof class_1657) && class_746Var != class_310.method_1551().field_1724) {
+            if ((entity instanceof class_1657) && entity != class_310.method_1551().field_1724) {
                 cir.setReturnValue(10173695);
-            } else if ((class_746Var instanceof class_1308) && mobs) {
+            } else if ((entity instanceof class_1308) && mobs) {
                 cir.setReturnValue(16737330);
             }
         }
