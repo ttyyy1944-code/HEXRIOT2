@@ -42,7 +42,8 @@ public class Nametags extends Module {
         Setting mobsSetting = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Show Mobs");
         boolean showMobs = mobsSetting != null && mobsSetting.getValBoolean();
         Color themeColor = RenderUtils.getThemeAccentColor();
-        for (class_1309 living : mc.field_1687.method_18112()) {
+        for (class_1297 entity : mc.field_1687.method_18112()) {
+            if (!(entity instanceof class_1309 living)) continue;
             if (living != mc.field_1724 && living.method_5805()) {
                 boolean isPlayer = living instanceof class_1657;
                 boolean isMob = living instanceof class_1308;
