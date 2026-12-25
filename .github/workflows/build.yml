@@ -57,20 +57,20 @@ jobs:
           output = []
           changed = 0
           for line in data.splitlines():
-              parts = line.split("\\t")
+              parts = line.split("\t")
               if parts and parts[0] in ("c", "f", "m") and len(parts) >= 3:
                   if parts[-1] != parts[-2]:
                       parts[-1] = parts[-2]
                       changed += 1
-                  line = "\\t".join(parts)
+                  line = "\t".join(parts)
               output.append(line)
 
-          if not output or not output[0].startswith("tiny\\t2"):
+          if not output or not output[0].startswith("tiny\t2"):
               raise SystemExit("Downloaded mappings are not Tiny v2")
           if changed == 0:
               raise SystemExit("Identity mapping generation changed no entries")
-          with open("/tmp/intermediary-identity.tiny", "w", encoding="utf-8", newline="\\n") as file:
-              file.write("\\n".join(output) + "\\n")
+          with open("/tmp/intermediary-identity.tiny", "w", encoding="utf-8", newline="\n") as file:
+              file.write("\n".join(output) + "\n")
           print(f"Generated identity overrides for {changed} mapping entries")
           PY
 
