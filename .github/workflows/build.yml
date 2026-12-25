@@ -40,10 +40,10 @@ jobs:
 
       - name: Migrate intermediary source names to Yarn
         run: |
-          gradle --no-daemon migrateMappings --input "src/main/java" --output "build/migrated-src" --mappings "${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}" --overrideInputsIHaveABackup
+          gradle --no-daemon migrateMappings --input "src/main/java" --mappings "${{ vars.YARN_MAPPINGS || '1.21.11+build.6' }}" --overrideInputsIHaveABackup
+          test -d remappedSrc
           rm -rf src/main/java
-          mkdir -p src/main
-          mv build/migrated-src src/main/java
+          mv remappedSrc src/main/java
 
       - name: Build remapped mod JAR
         run: gradle --no-daemon clean build
