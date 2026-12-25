@@ -148,7 +148,7 @@ public class AutoMace extends Module {
             int axeSlot = getBoolSetting("Only Axe") ? mc.field_1724.method_31548().method_67532() : getAxeSlotId();
             if (axeSlot != -1) {
                 mc.field_1724.method_31548().method_61496(axeSlot);
-                mc.invokeStartAttack();
+                mc.field_1761.method_2918(mc.field_1724, target);
             }
             this.slamTick = 2;
             return;
@@ -178,7 +178,7 @@ public class AutoMace extends Module {
             switchToAppropriateMace(fallDist);
         }
         if (hasMace() && this.attackTimer.hasElapsedTime(getEffectiveAttackDelay(), true)) {
-            mc.invokeStartAttack();
+            mc.field_1761.method_2918(mc.field_1724, target);
             this.maceHit = true;
         }
     }
