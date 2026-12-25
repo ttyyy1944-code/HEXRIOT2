@@ -7,7 +7,7 @@ import com.eclipseware.hexriot.client.setting.Setting;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.class_1657;
-import net.minecraft.class_3966;
+import net.minecraft.class_1268;
 import net.minecraft.class_1799;
 import net.minecraft.class_1887;
 import net.minecraft.class_2868;
@@ -54,12 +54,12 @@ public class LungeAssist extends Module {
     private void executeLunge(int spearSlot) {
         int oldSlot = mc.field_1724.method_31548().method_67532();
         if (oldSlot == spearSlot) {
-            attackTarget();
+            useSpear();
             return;
         }
         mc.field_1724.method_31548().method_61496(spearSlot);
         mc.method_1562().method_52787(new class_2868(spearSlot));
-        attackTarget();
+        useSpear();
         this.needsSwapBack = true;
         this.originalSlot = oldSlot;
         this.swapDelayTicks = 1;
@@ -93,9 +93,9 @@ public class LungeAssist extends Module {
         this.waitingForApex = false;
     }
 
-    private void attackTarget() {
-        if (mc.field_1761 != null && mc.field_1765 instanceof class_3966 hit) {
-            mc.field_1761.method_2918(mc.field_1724, hit.method_17782());
+    private void useSpear() {
+        if (mc.field_1761 != null && mc.field_1724 != null) {
+            mc.field_1761.method_2919(mc.field_1724, class_1268.field_5808);
         }
     }
 
