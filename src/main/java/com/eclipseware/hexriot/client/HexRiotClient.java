@@ -32,6 +32,7 @@ import com.eclipseware.hexriot.client.module.impl.BridgeAssist;
 import com.eclipseware.hexriot.client.module.impl.Bypass;
 import com.eclipseware.hexriot.client.module.impl.Configurator;
 import com.eclipseware.hexriot.client.module.impl.CrystalAura;
+import com.eclipseware.hexriot.client.module.impl.CrystalThrow;
 import com.eclipseware.hexriot.client.module.impl.DetectionAlert;
 import com.eclipseware.hexriot.client.module.impl.ESP;
 import com.eclipseware.hexriot.client.module.impl.ElytraBoost;
@@ -133,6 +134,7 @@ public class HexRiotClient implements ClientModInitializer {
         Module rodCombo = new RodCombo();
         Module waterClutch = new WaterClutch();
         Module webThrow = new WebThrow();
+        Module crystalThrow = new CrystalThrow();
         Module autoMace = new AutoMace();
         Module pearlCatch = new PearlCatch();
         Module jumpReset = new JumpReset();
@@ -187,6 +189,7 @@ public class HexRiotClient implements ClientModInitializer {
         this.moduleManager.modules.add(autoMace);
         this.moduleManager.modules.add(waterClutch);
         this.moduleManager.modules.add(webThrow);
+        this.moduleManager.modules.add(crystalThrow);
         this.moduleManager.modules.add(pearlCatch);
         this.moduleManager.modules.add(jumpReset);
         this.moduleManager.modules.add(autoClicker);
