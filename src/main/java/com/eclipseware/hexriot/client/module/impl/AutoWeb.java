@@ -18,6 +18,7 @@ import net.minecraft.class_2350;
 import net.minecraft.class_243;
 import net.minecraft.class_2680;
 import net.minecraft.class_3532;
+import net.minecraft.class_3965;
 import net.minecraft.class_5134;
 import net.minecraft.class_746;
 
@@ -95,7 +96,10 @@ public class AutoWeb extends Module {
             return;
         }
         ModuleUtils.switchToSlot(webSlot);
-        ModuleUtils.placeBlockPacket(this.currentTarget.method_10074(), class_2350.field_11036);
+        class_2338 support = this.currentTarget.method_10074();
+        class_243 hitPos = class_243.method_24953(support).method_1031(0.0d, 0.5d, 0.0d);
+        class_3965 hit = new class_3965(hitPos, class_2350.field_11036, support, false);
+        mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, hit);
         mc.field_1724.method_6104(class_1268.field_5808);
         this.lastActionTime = System.currentTimeMillis();
         this.currentTarget = null;
@@ -133,7 +137,7 @@ public class AutoWeb extends Module {
             return null;
         }
         class_243 eyes = mc.field_1724.method_33571();
-        if (RotationManager.hasLineOfSight(eyes, support.method_46558())) {
+        if (RotationManager.hasLineOfSight(eyes, feetBlock.method_46558())) {
             return feetBlock;
         }
         return null;
