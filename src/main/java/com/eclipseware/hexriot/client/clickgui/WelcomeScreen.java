@@ -136,6 +136,10 @@ public class WelcomeScreen extends class_437 {
         }
     }
 
+    private boolean inside(int mouseX, int mouseY, int left, int top, int right, int bottom) {
+        return mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom;
+    }
+
     private void drawButton(class_332 context, String label, int left, int top, int right, int bottom, int mouseX, int mouseY) {
         boolean hovered = mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom;
         context.method_25294(left, top, right, bottom, hovered ? new Color(58, 49, 88).getRGB() : PANEL);
