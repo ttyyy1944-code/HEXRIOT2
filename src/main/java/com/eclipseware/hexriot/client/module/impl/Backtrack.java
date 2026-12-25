@@ -164,7 +164,8 @@ public class Backtrack extends Module {
         boolean recentAttack = now - this.lastAttackTime < attackTimeout;
         class_1657 class_1657Var = null;
         double bestDist = range + 1.0d;
-        for (class_1657 class_1657Var2 : mc.field_1687.method_18112()) {
+        for (class_1297 entity : mc.field_1687.method_18112()) {
+            if (!(entity instanceof class_1657 class_1657Var2)) continue;
             if (class_1657Var2 != mc.field_1724 && (class_1657Var2 instanceof class_1309)) {
                 class_1309 le = (class_1309) class_1657Var2;
                 if (le.method_5805()) {
