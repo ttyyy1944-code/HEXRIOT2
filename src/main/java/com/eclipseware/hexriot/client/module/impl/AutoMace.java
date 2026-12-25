@@ -65,6 +65,20 @@ public class AutoMace extends Module {
         attack();
     }
 
+    /** Executes the single mace strike requested by RodCombo after its hook is confirmed. */
+    public static boolean executeComboHit(class_1309 target) {
+        if (mc == null || mc.field_1724 == null || mc.field_1761 == null || target == null || !target.method_5805()) return false;
+        int slot = -1;
+        for (int i = 0; i < 9; i++) {
+            if (mc.field_1724.method_31548().method_5438(i).method_7909() == class_1802.field_49814) { slot = i; break; }
+        }
+        if (slot < 0) return false;
+        mc.field_1724.method_31548().method_61496(slot);
+        mc.field_1761.method_2918(mc.field_1724, target);
+        mc.field_1724.method_6104(class_1268.field_5808);
+        return true;
+    }
+
     private void updateFall() {
         boolean onGround = mc.field_1724.method_24828();
         boolean falling = mc.field_1724.method_18798().field_1351 < -0.1d;
