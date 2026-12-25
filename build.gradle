@@ -11,16 +11,9 @@ repositories {
     mavenCentral()
 }
 
-def mappingNamespace = providers.gradleProperty('mapping_namespace').getOrElse('intermediary')
-def mappingVersion = providers.gradleProperty('mapping_version').getOrElse(project.minecraft_version)
-
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    if (mappingNamespace == 'yarn') {
-        mappings "net.fabricmc:yarn:${mappingVersion}:v2"
-    } else {
-        mappings "net.fabricmc:intermediary:${mappingVersion}"
-    }
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 }
