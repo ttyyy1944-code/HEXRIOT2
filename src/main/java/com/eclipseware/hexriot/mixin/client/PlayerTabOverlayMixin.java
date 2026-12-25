@@ -44,7 +44,7 @@ public class PlayerTabOverlayMixin {
             return null;
         }
         if (original.method_10851() instanceof class_8828) {
-            class_8828 plainText = original.method_10851();
+            class_8828 plainText = (class_8828) original.method_10851();
             String text = plainText.comp_737();
             if (text.contains(target)) {
                 newComponent = class_2561.method_43470(text.replace(target, replacement));
