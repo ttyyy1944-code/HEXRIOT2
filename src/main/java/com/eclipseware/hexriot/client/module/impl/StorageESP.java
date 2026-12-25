@@ -6,10 +6,7 @@ import com.eclipseware.hexriot.client.module.Module;
 import com.eclipseware.hexriot.client.setting.Setting;
 import com.eclipseware.hexriot.client.utils.RenderUtils;
 import java.awt.Color;
-import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
 import java.lang.reflect.Method;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.api.EnvType;
@@ -41,40 +38,8 @@ public class StorageESP extends Module {
     private final List<CachedBlock> cache;
     private int lastUpdateTick;
 
-    /* JADX INFO: loaded from: hexriot-1-.jar:com/eclipseware/hexriot/client/module/impl/StorageESP$CachedBlock.class */
     @Environment(EnvType.CLIENT)
-    private static final class CachedBlock extends Record {
-        private final class_2338 pos;
-        private final Color color;
-
-        private CachedBlock(class_2338 pos, Color color) {
-            this.pos = pos;
-            this.color = color;
-        }
-
-        @Override // java.lang.Record
-        public final String toString() {
-            return (String) ObjectMethods.bootstrap(MethodHandles.lookup(), "toString", MethodType.methodType(String.class, CachedBlock.class), CachedBlock.class, "pos;color", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/StorageESP$CachedBlock;->pos:Lnet/minecraft/class_2338;", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/StorageESP$CachedBlock;->color:Ljava/awt/Color;").dynamicInvoker().invoke(this) /* invoke-custom */;
-        }
-
-        @Override // java.lang.Record
-        public final int hashCode() {
-            return (int) ObjectMethods.bootstrap(MethodHandles.lookup(), "hashCode", MethodType.methodType(Integer.TYPE, CachedBlock.class), CachedBlock.class, "pos;color", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/StorageESP$CachedBlock;->pos:Lnet/minecraft/class_2338;", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/StorageESP$CachedBlock;->color:Ljava/awt/Color;").dynamicInvoker().invoke(this) /* invoke-custom */;
-        }
-
-        @Override // java.lang.Record
-        public final boolean equals(Object o) {
-            return (boolean) ObjectMethods.bootstrap(MethodHandles.lookup(), "equals", MethodType.methodType(Boolean.TYPE, CachedBlock.class, Object.class), CachedBlock.class, "pos;color", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/StorageESP$CachedBlock;->pos:Lnet/minecraft/class_2338;", "FIELD:Lcom/eclipseware/hexriot/client/module/impl/StorageESP$CachedBlock;->color:Ljava/awt/Color;").dynamicInvoker().invoke(this, o) /* invoke-custom */;
-        }
-
-        public class_2338 pos() {
-            return this.pos;
-        }
-
-        public Color color() {
-            return this.color;
-        }
-    }
+    private record CachedBlock(class_2338 pos, Color color) {}
 
     public StorageESP() {
         super("StorageESP", Category.Render, "Highlights storage blocks like chests, barrels, and shulker boxes.");
