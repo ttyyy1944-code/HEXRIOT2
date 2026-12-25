@@ -63,15 +63,18 @@ public final class WaterClutch extends Module {
         if (waterSlot < 0) return;
         if (originalSlot < 0) originalSlot = ModuleUtils.getSelectedSlot();
 
-        class_2338 support = mc.field_1724.method_24515().method_10074();
-        if (!mc.field_1687.method_8320(support).method_26215()) return;
+        class_2338 waterPos = mc.field_1724.method_24515();
+        class_2338 support = waterPos.method_10074();
+        if (!mc.field_1687.method_8320(waterPos).method_26215()) return;
+        if (mc.field_1687.method_8320(support).method_26215()) return;
 
         ModuleUtils.switchToSlot(waterSlot);
-        float[] rotations = ModuleUtils.getRotations(mc.field_1724.method_33571(), class_243.method_24953(support));
+        class_243 hitPos = class_243.method_24953(support).method_1031(0.0d, 0.5d, 0.0d);
+        float[] rotations = ModuleUtils.getRotations(mc.field_1724.method_33571(), hitPos);
         RotationManager.keepRotated(rotations[0], rotations[1], 180.0f, false);
         if (!RotationManager.isAtTarget()) return;
 
-        class_3965 hit = new class_3965(class_243.method_24953(support), class_2350.field_11036, support, false);
+        class_3965 hit = new class_3965(hitPos, class_2350.field_11036, support, false);
         mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, hit);
         mc.field_1724.method_6104(class_1268.field_5808);
         placed = true;
