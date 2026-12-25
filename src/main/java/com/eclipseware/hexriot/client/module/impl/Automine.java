@@ -21,7 +21,7 @@ public class Automine extends Module {
             return;
         }
         if (mc.field_1765 != null && mc.field_1765.method_17783() == class_239.class_240.field_1332) {
-            class_3965 blockHit = mc.field_1765;
+            class_3965 blockHit = mc.field_1765 instanceof class_3965 hit ? hit : null;
             if (!mc.field_1687.method_8320(blockHit.method_17777()).method_26215()) {
                 mc.field_1690.field_1886.method_23481(true);
                 if (mc.field_1761 != null) {
