@@ -23,6 +23,7 @@
 "HandViewMixin",
 "FastPlaceMixin",
 "BlockBehaviourMixin",
+"VisGraphMixin",
 "MovementCorrectionMixin",
 "EntityMixin"
 ],
