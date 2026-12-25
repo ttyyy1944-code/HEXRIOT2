@@ -54,12 +54,12 @@ public class LungeAssist extends Module {
     private void executeLunge(int spearSlot) {
         int oldSlot = mc.field_1724.method_31548().method_67532();
         if (oldSlot == spearSlot) {
-            mc.invokeStartAttack();
+            attackTarget();
             return;
         }
         mc.field_1724.method_31548().method_61496(spearSlot);
         mc.method_1562().method_52787(new class_2868(spearSlot));
-        mc.invokeStartAttack();
+        attackTarget();
         this.needsSwapBack = true;
         this.originalSlot = oldSlot;
         this.swapDelayTicks = 1;
