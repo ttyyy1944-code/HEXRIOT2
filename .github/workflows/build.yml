@@ -59,9 +59,14 @@ jobs:
           for line in data.splitlines():
               parts = line.split("\t")
               indent = len(line) - len(line.lstrip("\t"))
-              if len(parts) > indent and parts[indent] in ("c", "f", "m") and len(parts) >= indent + 3:
-                  if parts[-1] != parts[-2]:
-                      parts[-1] = parts[-2]
+              kind_index = indent
+              if len(parts) > kind_index and parts[kind_index] in ("c", "f", "m"):
+                  # Tiny v2 class rows: c <official> <intermediary> <named>
+                  # Tiny v2 member rows: TAB f|m <descriptor> <intermediary> <named>
+                  intermediary_index = indent + 2 if indent == 0 else indent + 2
+                  named_index = intermediary_index + 1
+                  if len(parts) > named_index and parts[named_index] != parts[intermediary_index]:
+                      parts[named_index] = parts[intermediary_index]
                       changed += 1
                   line = "\t".join(parts)
               output.append(line)
