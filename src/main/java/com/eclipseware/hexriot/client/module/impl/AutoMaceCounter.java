@@ -9,6 +9,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.class_1268;
 import net.minecraft.class_1657;
+import net.minecraft.class_1297;
 import net.minecraft.class_1799;
 import net.minecraft.class_243;
 import net.minecraft.class_2868;
@@ -38,7 +39,7 @@ public class AutoMaceCounter extends Module {
     @Override // com.eclipseware.hexriot.client.module.Module
     public void onTick() {
         int slot;
-        class_746 class_746Var;
+        class_1657 class_746Var;
         if (mc.field_1724 == null || mc.field_1687 == null) {
             return;
         }
@@ -58,9 +59,9 @@ public class AutoMaceCounter extends Module {
         }
         Setting distSetting = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Distance");
         double maxDist = distSetting != null ? distSetting.getValDouble() : 6.0d;
-        class_746 class_746Var2 = null;
+        class_1657 class_746Var2 = null;
         double minDistance = maxDist;
-        for (class_746 class_746Var3 : mc.field_1687.method_18112()) {
+        for (class_1297 class_746Var3 : mc.field_1687.method_18112()) {
             if ((class_746Var3 instanceof class_1657) && (class_746Var = (class_1657) class_746Var3) != mc.field_1724 && class_746Var.method_5805()) {
                 double dist = mc.field_1724.method_5739(class_746Var);
                 if (dist <= maxDist && class_746Var.method_23318() - mc.field_1724.method_23318() >= 1.0d && ((class_746Var.method_6047().method_7909() instanceof class_9362) || (class_746Var.method_6079().method_7909() instanceof class_9362))) {
