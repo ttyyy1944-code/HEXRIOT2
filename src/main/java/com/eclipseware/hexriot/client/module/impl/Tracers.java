@@ -12,6 +12,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.class_1297;
 import net.minecraft.class_1308;
+import net.minecraft.class_1309;
 import net.minecraft.class_1657;
 import net.minecraft.class_332;
 import net.minecraft.class_3532;
