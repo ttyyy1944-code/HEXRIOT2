@@ -20,7 +20,7 @@ public class AutoSprintMixin {
         if (sprintMod == null || !sprintMod.isToggled()) {
             return;
         }
-        class_746 player = (class_746) this;
+        class_746 player = (class_746) (Object) this;
         if (player.field_6250 > 0.0f && !player.method_5715() && !player.method_6115()) {
             player.method_5728(true);
         }
