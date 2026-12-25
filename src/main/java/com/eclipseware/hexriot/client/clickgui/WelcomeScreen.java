@@ -78,18 +78,48 @@ public class WelcomeScreen extends class_437 {
     }
 
     private void drawIntro(class_332 context, int width, int height, int slide, float animation) {
-        context.method_25294((width / 2) - 190, (height / 2) - 110, (width / 2) + 190, (height / 2) + 110, PANEL);
-        context.method_25294((width / 2) - 190, (height / 2) - 110, (width / 2) + 190, (height / 2) - 107, ACCENT);
+        long now = System.currentTimeMillis();
+        float pulse = (float) (0.5 + 0.5 * Math.sin(now / 430.0));
+        int centerX = width / 2;
+        int centerY = height / 2;
+        int glowAlpha = 28 + (int) (42.0f * pulse);
+
+        // Subtle animated particles with deterministic positions and no extra render state.
+        for (int i = 0; i < 12; i++) {
+            int particleX = (i * 83 + (int) (now / (18 + (i % 4) * 5)) + width) % Math.max(1, width);
+            int particleY = (i * 47 + (int) (now / (30 + (i % 3) * 9)) + height) % Math.max(1, height);
+            int particleAlpha = 24 + (int) (30.0f * pulse);
+            context.method_25294(particleX, particleY, particleX + 2, particleY + 2,
+                    new Color(55, 145, 255, particleAlpha).getRGB());
+        }
+
+        context.method_25294(centerX - 194, centerY - 114, centerX + 194, centerY + 114,
+                new Color(8, 18, 34, 242).getRGB());
+        context.method_25294(centerX - 194, centerY - 114, centerX + 194, centerY - 111, ACCENT);
+        context.method_25294(centerX - 194, centerY - 114, centerX - 191, centerY + 114,
+                new Color(55, 145, 255, glowAlpha).getRGB());
+        context.method_25294(centerX + 191, centerY - 114, centerX + 194, centerY + 114,
+                new Color(55, 145, 255, glowAlpha).getRGB());
+
         int alpha = (int) (255.0f * animation);
         int accentWidth = (int) (220.0f * animation);
-        context.method_25294((width / 2) - (accentWidth / 2), (height / 2) - 32,
-                (width / 2) + (accentWidth / 2), (height / 2) - 30, new Color(55, 145, 255, alpha).getRGB());
-        FontUtils.drawCenteredString(context, "HEXRIOT", width / 2, (height / 2) - 54 + slide, new Color(255, 255, 255, alpha).getRGB());
-        FontUtils.drawCenteredString(context, "Bienvenido a tu cliente", width / 2, (height / 2) - 22 + slide,
-                new Color(55, 145, 255, alpha).getRGB());
-        FontUtils.drawCenteredString(context, "Una visita rapida por sus categorias y modulos", width / 2, (height / 2) + 18, new Color(205, 207, 220).getRGB());
-        FontUtils.drawCenteredString(context, this.categories.size() + " categorias  |  " + getModuleCount() + " modulos", width / 2, (height / 2) + 48, new Color(155, 158, 177).getRGB());
-        FontUtils.drawCenteredString(context, "Pulsa Siguiente para comenzar", width / 2, (height / 2) + 78, new Color(155, 158, 177).getRGB());
+        context.method_25294(centerX - (accentWidth / 2), centerY - 32,
+                centerX + (accentWidth / 2), centerY - 30, new Color(55, 145, 255, alpha).getRGB());
+        int pulseWidth = 150 + (int) (24.0f * pulse);
+        context.method_25294(centerX - (pulseWidth / 2), centerY + 94,
+                centerX + (pulseWidth / 2), centerY + 95,
+                new Color(55, 145, 255, glowAlpha).getRGB());
+
+        FontUtils.drawCenteredString(context, "HEXRIOT", centerX, centerY - 54 + slide,
+                new Color(255, 255, 255, alpha).getRGB());
+        FontUtils.drawCenteredString(context, "Bienvenido a tu cliente", centerX, centerY - 22 + slide,
+                new Color(75, 165, 255, alpha).getRGB());
+        FontUtils.drawCenteredString(context, "Una visita rapida por sus categorias y modulos",
+                centerX, centerY + 18, new Color(205, 207, 220, alpha).getRGB());
+        FontUtils.drawCenteredString(context, this.categories.size() + " categorias  |  " + getModuleCount() + " modulos",
+                centerX, centerY + 48, new Color(175, 190, 215, alpha).getRGB());
+        FontUtils.drawCenteredString(context, "Pulsa Siguiente para comenzar",
+                centerX, centerY + 78, new Color(175, 190, 215, alpha).getRGB());
     }
 
     private void drawCategory(class_332 context, int mouseX, int mouseY, int width, int height, int slide) {
