@@ -68,7 +68,7 @@ public class Triggerbot extends Module {
             this.tickCounter = 0;
             return;
         }
-        class_1297 target = mc.field_1765.method_17782();
+        class_1297 target = ((class_3966) mc.field_1765).method_17782();
         if (!isValidTarget(target)) {
             this.tickCounter = 0;
             return;
@@ -125,7 +125,7 @@ public class Triggerbot extends Module {
             this.tickCounter = 0;
             return;
         }
-        class_1297 target = mc.field_1765.method_17782();
+        class_1297 target = ((class_3966) mc.field_1765).method_17782();
         if (!isValidTarget(target)) {
             this.tickCounter = 0;
             return;
@@ -170,7 +170,7 @@ public class Triggerbot extends Module {
 
     public boolean shouldBlock(class_1297 target) {
         Module hitSelectMod;
-        if (!isToggled() || mc.field_1724 == null || mc.field_1687 == null || mc.field_1755 != null || mc.field_1765 == null || mc.field_1765.method_17783() != class_239.class_240.field_1331 || target != mc.field_1765.method_17782() || !isValidTarget(target)) {
+        if (!isToggled() || mc.field_1724 == null || mc.field_1687 == null || mc.field_1755 != null || mc.field_1765 == null || mc.field_1765.method_17783() != class_239.class_240.field_1331 || target != ((class_3966) mc.field_1765).method_17782() || !isValidTarget(target)) {
             return false;
         }
         Setting rangeSetting = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Range");
