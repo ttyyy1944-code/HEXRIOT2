@@ -74,13 +74,16 @@ public final class RodCombo extends Module {
             return;
         }
 
+        if (target != null && target.method_5805() && stage != Stage.IDLE) {
+            float[] rotations = ModuleUtils.getRotations(mc.field_1724.method_33571(), target.method_33571());
+            RotationManager.keepRotated(rotations[0], rotations[1], 180.0f, false);
+        }
+
         stageTicks++;
 
         switch (stage) {
             case CAST_ROD -> {
                 if (target == null || !target.method_5805()) { resetState(); return; }
-                float[] rotations = ModuleUtils.getRotations(mc.field_1724.method_33571(), target.method_33571());
-                RotationManager.keepRotated(rotations[0], rotations[1], 180.0f, false);
                 if (!RotationManager.isAtTarget()) return;
                 useMainHand();
                 stage = Stage.WAIT_HOOK;
