@@ -77,7 +77,7 @@ public class ConfigManager {
             }
             JsonObject json = JsonParser.parseString(rawJson).getAsJsonObject();
             if (json.has("Modules")) {
-                JsonArray<JsonElement> modulesArray = json.getAsJsonArray("Modules");
+                JsonArray modulesArray = json.getAsJsonArray("Modules");
                 for (JsonElement elem : modulesArray) {
                     JsonObject moduleJson = elem.getAsJsonObject();
                     String name = moduleJson.get("Name").getAsString();
@@ -95,7 +95,7 @@ public class ConfigManager {
                             m.setKeyBind(moduleJson.get("Keybind").getAsInt());
                         }
                         if (moduleJson.has("Settings")) {
-                            JsonArray<JsonElement> settingsArray = moduleJson.getAsJsonArray("Settings");
+                            JsonArray settingsArray = moduleJson.getAsJsonArray("Settings");
                             for (JsonElement sElem : settingsArray) {
                                 JsonObject settingJson = sElem.getAsJsonObject();
                                 Setting s = HexRiotClient.INSTANCE.settingsManager.getSettingByName(m, settingJson.get("Name").getAsString());
@@ -175,7 +175,7 @@ public class ConfigManager {
                     welcomeCompleted = json.get("WelcomeCompleted").getAsBoolean();
                 }
                 if (json.has("Modules")) {
-                    JsonArray<JsonElement> modulesArray = json.getAsJsonArray("Modules");
+                    JsonArray modulesArray = json.getAsJsonArray("Modules");
                     for (JsonElement elem : modulesArray) {
                         JsonObject moduleJson = elem.getAsJsonObject();
                         String name = moduleJson.get("Name").getAsString();
@@ -193,7 +193,7 @@ public class ConfigManager {
                                 m.setKeyBind(moduleJson.get("Keybind").getAsInt());
                             }
                             if (moduleJson.has("Settings")) {
-                                JsonArray<JsonElement> settingsArray = moduleJson.getAsJsonArray("Settings");
+                                JsonArray settingsArray = moduleJson.getAsJsonArray("Settings");
                                 for (JsonElement sElem : settingsArray) {
                                     JsonObject settingJson = sElem.getAsJsonObject();
                                     Setting s = HexRiotClient.INSTANCE.settingsManager.getSettingByName(m, settingJson.get("Name").getAsString());
