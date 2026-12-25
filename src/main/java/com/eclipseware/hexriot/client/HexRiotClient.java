@@ -59,6 +59,7 @@ import com.eclipseware.hexriot.client.module.impl.NoTotemPop;
 import com.eclipseware.hexriot.client.module.impl.PearlBind;
 import com.eclipseware.hexriot.client.module.impl.PearlCatch;
 import com.eclipseware.hexriot.client.module.impl.Reach;
+import com.eclipseware.hexriot.client.module.impl.RodCombo;
 import com.eclipseware.hexriot.client.module.impl.RenderOptimizer;
 import com.eclipseware.hexriot.client.module.impl.Scaffold;
 import com.eclipseware.hexriot.client.module.impl.ShieldDrain;
@@ -127,6 +128,7 @@ public class HexRiotClient implements ClientModInitializer {
         Module nameProtect = new NameProtect();
         Module breachSwap = new BreachSwap();
         Module lungeAssist = new LungeAssist();
+        Module rodCombo = new RodCombo();
         Module autoMace = new AutoMace();
         Module pearlCatch = new PearlCatch();
         Module jumpReset = new JumpReset();
@@ -177,6 +179,7 @@ public class HexRiotClient implements ClientModInitializer {
         this.moduleManager.modules.add(nameProtect);
         this.moduleManager.modules.add(breachSwap);
         this.moduleManager.modules.add(lungeAssist);
+        this.moduleManager.modules.add(rodCombo);
         this.moduleManager.modules.add(autoMace);
         this.moduleManager.modules.add(pearlCatch);
         this.moduleManager.modules.add(jumpReset);
@@ -371,6 +374,10 @@ public class HexRiotClient implements ClientModInitializer {
         this.settingsManager.rSetting(new Setting("Swap Back", breachSwap, true));
         this.settingsManager.rSetting(new Setting("Swap Back Delay (ms)", breachSwap, 100.0d, 0.0d, 1000.0d, true));
         this.settingsManager.rSetting(new Setting("AutoJump", lungeAssist, true));
+        this.settingsManager.rSetting(new Setting("Range", rodCombo, 6.5d, 2.0d, 8.0d, false));
+        this.settingsManager.rSetting(new Setting("Fall Threshold", rodCombo, 1.2d, 0.5d, 5.0d, false));
+        this.settingsManager.rSetting(new Setting("Hook Wait (Ticks)", rodCombo, 4.0d, 1.0d, 10.0d, true));
+        this.settingsManager.rSetting(new Setting("Water Clutch", rodCombo, true));
         ArrayList<String> jrModes = new ArrayList<>();
         jrModes.add("Smart");
         jrModes.add("Classic");
