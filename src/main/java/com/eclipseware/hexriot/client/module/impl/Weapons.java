@@ -9,6 +9,8 @@ import net.fabricmc.api.Environment;
 import net.minecraft.class_1657;
 import net.minecraft.class_1799;
 import net.minecraft.class_239;
+import net.minecraft.class_1297;
+import net.minecraft.class_3966;
 import net.minecraft.class_7923;
 
 /* JADX INFO: loaded from: hexriot-1-.jar:com/eclipseware/hexriot/client/module/impl/Weapons.class */
@@ -24,9 +26,8 @@ public class Weapons extends Module {
         Setting autoAxe;
         int axeSlot;
         if (mc.field_1724 != null && mc.field_1687 != null && (autoAxe = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Auto Axe")) != null && autoAxe.getValBoolean() && mc.field_1690.field_1886.method_1434() && mc.field_1765 != null && mc.field_1765.method_17783() == class_239.class_240.field_1331) {
-            class_1657 class_1657VarMethod_17782 = mc.field_1765.method_17782();
-            if (class_1657VarMethod_17782 instanceof class_1657) {
-                class_1657 player = class_1657VarMethod_17782;
+            class_1297 target = ((class_3966) mc.field_1765).method_17782();
+            if (target instanceof class_1657 player) {
                 if (player.method_6039() && (axeSlot = findAxe()) != -1 && axeSlot != mc.field_1724.method_31548().method_67532()) {
                     mc.field_1724.method_31548().method_61496(axeSlot);
                 }
