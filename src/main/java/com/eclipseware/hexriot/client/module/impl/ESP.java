@@ -58,7 +58,8 @@ public class ESP extends Module {
             Setting cornerGapSetting = HexRiotClient.INSTANCE.settingsManager.getSettingByName(this, "Corner Gap");
             float cornerGap = cornerGapSetting != null ? (float) cornerGapSetting.getValDouble() : 50.0f;
             Color themeColor = RenderUtils.getThemeAccentColor();
-            for (class_1309 class_1309Var : mc.field_1687.method_18112()) {
+            for (class_1297 entity : mc.field_1687.method_18112()) {
+                if (!(entity instanceof class_1309 class_1309Var)) continue;
                 if (class_1309Var != mc.field_1724 && (class_1309Var instanceof class_1309)) {
                     class_1309 le = class_1309Var;
                     if (le.method_5805()) {
