@@ -48,6 +48,7 @@ import com.eclipseware.hexriot.client.module.impl.HandView;
 import com.eclipseware.hexriot.client.module.impl.HitSelect;
 import com.eclipseware.hexriot.client.module.impl.HitSwap;
 import com.eclipseware.hexriot.client.module.impl.Hitboxes;
+import com.eclipseware.hexriot.client.module.impl.HudModule;
 import com.eclipseware.hexriot.client.module.impl.JumpReset;
 import com.eclipseware.hexriot.client.module.impl.KillAura;
 import com.eclipseware.hexriot.client.module.impl.KnockbackDisplacement;
@@ -81,6 +82,7 @@ import com.eclipseware.hexriot.client.setting.ConfigManager;
 import com.eclipseware.hexriot.client.setting.Setting;
 import com.eclipseware.hexriot.client.setting.SettingsManager;
 import com.eclipseware.hexriot.client.ui.ArrayListHud;
+import com.eclipseware.hexriot.client.ui.HudOverlay;
 import com.eclipseware.hexriot.client.utils.FriendManager;
 import com.eclipseware.hexriot.client.utils.RotationManager;
 import java.util.ArrayList;
@@ -486,12 +488,15 @@ public class HexRiotClient implements ClientModInitializer {
         this.settingsManager.rSetting(new Setting("Tracers", blockESP, true));
         this.settingsManager.rSetting(new Setting("Fill", blockESP, true));
         this.settingsManager.rSetting(new Setting("Outline", blockESP, true));
+        Module hudModule = new HudModule();
+        this.moduleManager.modules.add(hudModule);
         Module menu = new Menu();
         this.moduleManager.modules.add(menu);
         addColorSettings(this.settingsManager, menu, "Primary", 55, 145, 255);
         addColorSettings(this.settingsManager, menu, "Secondary", 8, 16, 30);
         HudRenderCallback.EVENT.register((guiGraphics, tickDelta) -> {
             ArrayListHud.INSTANCE.render(guiGraphics, tickDelta.method_60636());
+            HudOverlay.render(guiGraphics, tickDelta.method_60636());
         });
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             if (client.field_1755 instanceof class_442 && LanguageManager.shouldPromptThisSession()) {
@@ -510,6 +515,7 @@ public class HexRiotClient implements ClientModInitializer {
         });
         ConfigManager.load();
         LanguageManager.load();
+        HudOverlay.load();
         FriendManager.load();
         Thread saveHook = new Thread(ConfigManager::save, "ConfigSaveHook");
         saveHook.setDaemon(true);
