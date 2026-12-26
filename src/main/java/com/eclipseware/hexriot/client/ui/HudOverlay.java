@@ -14,6 +14,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.class_310;
 import net.minecraft.class_332;
+import com.eclipseware.hexriot.client.utils.GuiTextures;
 import org.lwjgl.glfw.GLFW;
 
 @Environment(EnvType.CLIENT)
@@ -144,9 +145,8 @@ public final class HudOverlay {
     }
 
     private static void drawMascotSlot(class_332 ctx) {
-        ctx.method_25294(mascotX, mascotY, mascotX + 54, mascotY + 64, new Color(18, 42, 68, 130).getRGB());
-        ctx.method_25294(mascotX + 2, mascotY + 2, mascotX + 52, mascotY + 62, new Color(80, 165, 255, 80).getRGB());
-        ctx.method_27534(class_310.method_1551().field_1772, net.minecraft.class_2561.method_43470("Nox"), mascotX + 27, mascotY + 27, Color.WHITE.getRGB());
+        ctx.method_25294(mascotX - 3, mascotY - 3, mascotX + 61, mascotY + 80, new Color(35, 125, 220, 85).getRGB());
+        GuiTextures.drawMascot(ctx, mascotX, mascotY, 58, 77);
     }
 
     private static void pollClicks() {

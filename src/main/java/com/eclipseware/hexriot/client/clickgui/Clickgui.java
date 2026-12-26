@@ -20,6 +20,7 @@ import net.minecraft.class_2561;
 import net.minecraft.class_310;
 import net.minecraft.class_332;
 import net.minecraft.class_3417;
+import com.eclipseware.hexriot.client.utils.GuiTextures;
 import net.minecraft.class_437;
 
 /* JADX INFO: loaded from: hexriot-1-.jar:com/eclipseware/hexriot/client/clickgui/Clickgui.class */
@@ -62,7 +63,13 @@ public class Clickgui extends class_437 {
 
     public void method_25394(class_332 context, int mouseX, int mouseY, float delta) {
         Item.context = context;
-        context.method_25294(0, 0, context.method_51421(), context.method_51443(), new Color(5, 12, 25, 220).getRGB());
+        GuiTextures.drawBackground(context, context.method_51421(), context.method_51443());
+        context.method_25294(0, 0, context.method_51421(), context.method_51443(), new Color(5, 12, 25, 105).getRGB());
+        int mascotWidth = Math.min(190, Math.max(112, context.method_51421() / 5));
+        int mascotHeight = mascotWidth * 1195 / 900;
+        int mascotX = Math.max(8, context.method_51421() - mascotWidth - 18);
+        int mascotY = Math.max(42, (context.method_51443() - mascotHeight) / 2);
+        GuiTextures.drawMascot(context, mascotX, mascotY, mascotWidth, mascotHeight);
         this.widgets.forEach(components -> {
             components.drawScreen(context, mouseX, mouseY, delta);
         });

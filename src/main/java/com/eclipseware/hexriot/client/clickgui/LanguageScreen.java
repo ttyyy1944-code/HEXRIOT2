@@ -10,11 +10,12 @@ import net.minecraft.class_2561;
 import net.minecraft.class_310;
 import net.minecraft.class_332;
 import net.minecraft.class_437;
+import com.eclipseware.hexriot.client.utils.GuiTextures;
 
 @Environment(EnvType.CLIENT)
 public class LanguageScreen extends class_437 {
     private static final int ACCENT = new Color(55, 145, 255).getRGB();
-    private static final int PANEL = new Color(10, 22, 40, 238).getRGB();
+    private static final int PANEL = new Color(10, 22, 40, 166).getRGB();
     private final class_437 parent;
     private int selected;
     private boolean dontAskAgain;
@@ -37,7 +38,8 @@ public class LanguageScreen extends class_437 {
         int w = this.field_22789, h = this.field_22790;
         float fade = Math.min(1.0f, (System.currentTimeMillis() - openedAt) / 450.0f);
         int alpha = (int) (255 * fade);
-        context.method_25294(0, 0, w, h, new Color(5, 10, 20, 248).getRGB());
+        GuiTextures.drawBackground(context, w, h);
+        context.method_25294(0, 0, w, h, new Color(4, 12, 28, 105).getRGB());
         int panelW = Math.min(560, w - 32);
         int left = (w - panelW) / 2;
         int top = Math.max(12, (h - 360) / 2);
@@ -62,8 +64,8 @@ public class LanguageScreen extends class_437 {
             boolean active = i == selected;
             boolean hover = mouseX >= x && mouseX <= x + buttonW && mouseY >= y && mouseY <= y + buttonH;
             context.method_25294(x, y, x + buttonW, y + buttonH,
-                    active ? new Color(32, 105, 190, 230).getRGB() :
-                    hover ? new Color(34, 57, 86, 230).getRGB() : new Color(17, 32, 53, 225).getRGB());
+                    active ? new Color(32, 105, 190, 178).getRGB() :
+                    hover ? new Color(34, 75, 120, 165).getRGB() : new Color(17, 45, 78, 150).getRGB());
             if (active) context.method_25294(x, y, x + 3, y + buttonH, ACCENT);
             FontUtils.drawCenteredString(context, LanguageManager.getLanguageName(i),
                     x + buttonW / 2, y + 14, active ? Color.WHITE.getRGB() : new Color(190,200,215).getRGB());
