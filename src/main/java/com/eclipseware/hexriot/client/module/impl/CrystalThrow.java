@@ -83,8 +83,9 @@ public final class CrystalThrow extends Module {
             if (crystalSlot < 0) return;
 
             int originalSlot = ModuleUtils.getSelectedSlot();
-            // Use the same server-slot + placement path already used by CrystalAura.
-            ModuleUtils.setServerSlot(crystalSlot);
+            // Change the local selected slot as well as the server slot. A packet-only
+            // slot spoof leaves the client interaction manager holding the sword stack.
+            ModuleUtils.switchToSlot(crystalSlot);
             // End crystals must be placed using a hit point on the TOP surface
             // of the obsidian block, not at the block center.
             class_243 hitLocation = new class_243(
@@ -105,13 +106,10 @@ public final class CrystalThrow extends Module {
         if (!(crosshair instanceof class_3965)) return;
         class_3965 supportHit = (class_3965) crosshair;
         int originalSlot = ModuleUtils.getSelectedSlot();
-        try {
-            ModuleUtils.switchToSlot(obsidianSlot);
-            mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, supportHit);
-            mc.field_1724.method_6104(class_1268.field_5808);
-        } finally {
-            ModuleUtils.switchToSlot(originalSlot);
-        }
+        ModuleUtils.switchToSlot(obsidianSlot);
+        mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, supportHit);
+        mc.field_1724.method_6104(class_1268.field_5808);
+        deferredRevertSlot = originalSlot;
     }
 
     private class_1511 findCrystal(class_2338 pos) {
