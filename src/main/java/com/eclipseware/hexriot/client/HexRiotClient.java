@@ -2,6 +2,8 @@ package com.eclipseware.hexriot.client;
 
 import com.eclipseware.hexriot.client.clickgui.Clickgui;
 import com.eclipseware.hexriot.client.clickgui.ConfigGui;
+import com.eclipseware.hexriot.client.clickgui.LanguageScreen;
+import com.eclipseware.hexriot.client.i18n.LanguageManager;
 import com.eclipseware.hexriot.client.module.Category;
 import com.eclipseware.hexriot.client.module.Module;
 import com.eclipseware.hexriot.client.module.ModuleManager;
@@ -93,6 +95,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.class_2561;
 import net.minecraft.class_304;
 import net.minecraft.class_310;
+import net.minecraft.class_442;
 
 /* JADX INFO: loaded from: hexriot-1-.jar:com/eclipseware/hexriot/client/HexRiotClient.class */
 @Environment(EnvType.CLIENT)
@@ -491,6 +494,9 @@ public class HexRiotClient implements ClientModInitializer {
             ArrayListHud.INSTANCE.render(guiGraphics, tickDelta.method_60636());
         });
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
+            if (client.field_1755 instanceof class_442 && LanguageManager.shouldPromptThisSession()) {
+                client.method_1507(new LanguageScreen(client.field_1755));
+            }
             for (Module m : this.moduleManager.modules) {
                 m.tickKeybind();
                 if (m.isToggled()) {
@@ -503,6 +509,7 @@ public class HexRiotClient implements ClientModInitializer {
             RotationManager.visualTick();
         });
         ConfigManager.load();
+        LanguageManager.load();
         FriendManager.load();
         Thread saveHook = new Thread(ConfigManager::save, "ConfigSaveHook");
         saveHook.setDaemon(true);
