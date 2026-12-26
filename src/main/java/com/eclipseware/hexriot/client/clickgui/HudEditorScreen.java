@@ -97,11 +97,11 @@ public class HudEditorScreen extends class_437 {
     }
 
     @Override
-    public void method_25403(double mouseX, double mouseY, double deltaX, double deltaY) {
+    public void method_25403(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
         if (dragging != null) {
             HudOverlay.move(dragging, Math.max(0, (int) mouseX - dragOffsetX), Math.max(0, (int) mouseY - dragOffsetY));
         }
-        super.method_25403(mouseX, mouseY, deltaX, deltaY);
+        super.method_25403(mouseX, mouseY, button, deltaX, deltaY);
     }
 
     @Override
