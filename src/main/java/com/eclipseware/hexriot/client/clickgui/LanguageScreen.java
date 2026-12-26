@@ -42,7 +42,7 @@ public class LanguageScreen extends class_437 {
         int left = (w - panelW) / 2;
         int top = Math.max(12, (h - 360) / 2);
         context.method_25294(left - 3, top - 3, left + panelW + 3, top + 363, new Color(35, 115, 235, 30).getRGB());
-        context.method_25294(left, top, left + panelW, top + 300, PANEL);
+        context.method_25294(left, top, left + panelW, top + 360, PANEL);
         context.method_25294(left, top, left + panelW, top + 3, ACCENT);
         FontUtils.drawCenteredString(context, "HEXRIOT2", w / 2, top + 22, new Color(255,255,255,alpha).getRGB());
         FontUtils.drawCenteredString(context, LanguageManager.tr("welcome"), w / 2, top + 48, new Color(100,175,255,alpha).getRGB());
@@ -97,7 +97,7 @@ public class LanguageScreen extends class_437 {
         int w = this.field_22789, h = this.field_22790;
         int panelW = Math.min(560, w - 32);
         int left = (w - panelW) / 2;
-        int top = Math.max(22, (h - 300) / 2);
+        int top = Math.max(12, (h - 360) / 2);
         int columns = panelW >= 430 ? 2 : 1;
         int gap = 10, buttonW = (panelW - 48 - gap * (columns - 1)) / columns, buttonH = 38;
         int startX = left + 24, startY = top + 105;
@@ -106,6 +106,7 @@ public class LanguageScreen extends class_437 {
             int x = startX + col * (buttonW + gap), y = startY + row * (buttonH + 8);
             if (mx >= x && mx <= x + buttonW && my >= y && my <= y + buttonH) {
                 selected = i;
+                LanguageManager.previewLanguage(LanguageManager.getLanguages()[selected]);
                 return true;
             }
         }
@@ -118,6 +119,7 @@ public class LanguageScreen extends class_437 {
         int continueY = top + 323, continueW = Math.min(210, panelW - 48), continueX = w / 2 - continueW / 2;
         if (mx >= continueX && mx <= continueX + continueW && my >= continueY && my <= continueY + 25) {
             LanguageManager.saveSelection(LanguageManager.getLanguages()[selected], dontAskAgain);
+            LanguageManager.applyMinecraftLanguage();
             class_310.method_1551().method_1507(parent);
             return true;
         }
