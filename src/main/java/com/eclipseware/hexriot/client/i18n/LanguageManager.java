@@ -13,13 +13,13 @@ import net.minecraft.class_310;
 
 @Environment(EnvType.CLIENT)
 public final class LanguageManager {
-    private static final String[] LANGUAGES = {"es", "en", "ru", "ja", "ko", "zh_cn", "zh_tw"};
+    private static final String[] LANGUAGES = {"es_es", "en_us", "ru_ru", "ja_jp", "ko_kr", "zh_cn", "zh_tw"};
     private static final String[] LANGUAGE_NAMES = {
         "Español", "English", "Русский", "日本語", "한국어", "简体中文", "繁體中文"
     };
     private static final Map<String, String[]> TEXT = new LinkedHashMap<>();
     private static final File FILE = new File(class_310.method_1551().field_1697, "config/hexriot/language.properties");
-    private static String current = "es";
+    private static String current = "es_es";
     private static boolean dontAskAgain;
     private static boolean shownThisSession;
 
@@ -51,7 +51,7 @@ public final class LanguageManager {
         Properties properties = new Properties();
         try (FileInputStream input = new FileInputStream(FILE)) {
             properties.load(new java.io.InputStreamReader(input, StandardCharsets.UTF_8));
-            String saved = properties.getProperty("language", "es");
+            String saved = properties.getProperty("language", "es_es");
             for (String language : LANGUAGES) if (language.equals(saved)) current = saved;
             dontAskAgain = Boolean.parseBoolean(properties.getProperty("dontAskAgain", "false"));
         } catch (Exception exception) {
@@ -79,6 +79,21 @@ public final class LanguageManager {
         if (dontAskAgain || shownThisSession) return false;
         shownThisSession = true;
         return true;
+    }
+
+    public static void previewLanguage(String language) {
+        for (String supported : LANGUAGES) {
+            if (supported.equals(language)) current = supported;
+        }
+    }
+
+    public static void applyMinecraftLanguage() {
+        class_310 client = class_310.method_1551();
+        String code = current;
+        client.field_1690.field_1883 = code;
+        client.method_1526().method_4667(code);
+        client.field_1690.method_1640();
+        client.method_1521();
     }
 
     public static String getLanguage() { return current; }
