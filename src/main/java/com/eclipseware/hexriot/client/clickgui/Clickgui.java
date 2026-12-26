@@ -1,6 +1,7 @@
 package com.eclipseware.hexriot.client.clickgui;
 
 import com.eclipseware.hexriot.client.HexRiotClient;
+import com.eclipseware.hexriot.client.i18n.LanguageManager;
 import com.eclipseware.hexriot.client.clickgui.components.BindButton;
 import com.eclipseware.hexriot.client.clickgui.components.Item;
 import com.eclipseware.hexriot.client.clickgui.components.ModuleButton;
@@ -48,7 +49,7 @@ public class Clickgui extends class_437 {
     private void load() {
         int x = 20;
         for (Category category : Category.values()) {
-            Widget panel = new Widget(category.name(), x, 20, true);
+            Widget panel = new Widget(LanguageManager.category(category.name()), x, 20, true);
             for (Module m : HexRiotClient.INSTANCE.moduleManager.getModules(category)) {
                 if (!m.isHidden()) {
                     panel.addButton(new ModuleButton(m));
