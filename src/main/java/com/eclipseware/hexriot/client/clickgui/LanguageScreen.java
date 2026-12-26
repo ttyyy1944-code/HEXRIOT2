@@ -40,8 +40,8 @@ public class LanguageScreen extends class_437 {
         context.method_25294(0, 0, w, h, new Color(5, 10, 20, 248).getRGB());
         int panelW = Math.min(560, w - 32);
         int left = (w - panelW) / 2;
-        int top = Math.max(22, (h - 300) / 2);
-        context.method_25294(left - 3, top - 3, left + panelW + 3, top + 303, new Color(35, 115, 235, 30).getRGB());
+        int top = Math.max(12, (h - 360) / 2);
+        context.method_25294(left - 3, top - 3, left + panelW + 3, top + 363, new Color(35, 115, 235, 30).getRGB());
         context.method_25294(left, top, left + panelW, top + 300, PANEL);
         context.method_25294(left, top, left + panelW, top + 3, ACCENT);
         FontUtils.drawCenteredString(context, "HEXRIOT2", w / 2, top + 22, new Color(255,255,255,alpha).getRGB());
@@ -81,7 +81,7 @@ public class LanguageScreen extends class_437 {
         FontUtils.drawString(context, LanguageManager.tr("dont_ask"), checkX + 22, checkY + 4,
                 new Color(205,210,225).getRGB(), false);
 
-        int continueY = top + 263;
+        int continueY = top + 323;
         int continueW = Math.min(210, panelW - 48);
         int continueX = w / 2 - continueW / 2;
         boolean hoverContinue = mouseX >= continueX && mouseX <= continueX + continueW && mouseY >= continueY && mouseY <= continueY + 25;
@@ -115,7 +115,7 @@ public class LanguageScreen extends class_437 {
             dontAskAgain = !dontAskAgain;
             return true;
         }
-        int continueY = top + 263, continueW = Math.min(210, panelW - 48), continueX = w / 2 - continueW / 2;
+        int continueY = top + 323, continueW = Math.min(210, panelW - 48), continueX = w / 2 - continueW / 2;
         if (mx >= continueX && mx <= continueX + continueW && my >= continueY && my <= continueY + 25) {
             LanguageManager.saveSelection(LanguageManager.getLanguages()[selected], dontAskAgain);
             class_310.method_1551().method_1507(parent);
