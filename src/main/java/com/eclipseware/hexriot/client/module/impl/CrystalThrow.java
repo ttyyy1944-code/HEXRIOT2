@@ -14,6 +14,7 @@ import net.minecraft.class_2338;
 import net.minecraft.class_2350;
 import net.minecraft.class_238;
 import net.minecraft.class_239;
+import net.minecraft.class_243;
 import net.minecraft.class_3965;
 import net.minecraft.class_7923;
 
@@ -84,7 +85,16 @@ public final class CrystalThrow extends Module {
             int originalSlot = ModuleUtils.getSelectedSlot();
             // Use the same server-slot + placement path already used by CrystalAura.
             ModuleUtils.setServerSlot(crystalSlot);
-            ModuleUtils.placeBlockPacket(pos, class_2350.field_11036);
+            // End crystals must be placed using a hit point on the TOP surface
+            // of the obsidian block, not at the block center.
+            class_243 hitLocation = new class_243(
+                    pos.method_10263() + 0.5d,
+                    pos.method_10264() + 1.0d,
+                    pos.method_10260() + 0.5d);
+            class_3965 crystalHit = new class_3965(
+                    hitLocation, class_2350.field_11036, pos, false);
+            mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, crystalHit);
+            mc.field_1724.method_6104(class_1268.field_5808);
             deferredRevertSlot = originalSlot;
             return;
         }
