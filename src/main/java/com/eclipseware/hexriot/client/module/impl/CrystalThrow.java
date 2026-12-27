@@ -45,8 +45,11 @@ public final class CrystalThrow extends Module {
             return;
         }
 
-        // Restore the server-side hotbar selection one tick after crystal placement.
+        // Restore BOTH client and server hotbar selection on the next tick.
+        // Without restoring the client slot, the sword check below fails after
+        // the first obsidian/crystal interaction and the placement cycle stops.
         if (deferredRevertSlot != -1) {
+            ModuleUtils.switchToSlot(deferredRevertSlot);
             ModuleUtils.setServerSlot(deferredRevertSlot);
             deferredRevertSlot = -1;
         }
@@ -132,6 +135,7 @@ public final class CrystalThrow extends Module {
     private void resetCycle() {
         targetPos = null;
         if (deferredRevertSlot != -1) {
+            ModuleUtils.switchToSlot(deferredRevertSlot);
             ModuleUtils.setServerSlot(deferredRevertSlot);
             deferredRevertSlot = -1;
         }
