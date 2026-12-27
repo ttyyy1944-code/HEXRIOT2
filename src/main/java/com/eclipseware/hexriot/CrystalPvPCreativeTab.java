@@ -18,9 +18,9 @@ public final class CrystalPvPCreativeTab {
 
     public static void initialize() {
         class_1761 group = FabricItemGroup.builder()
-                .displayName(class_2561.method_43470("Crystal PvP"))
-                .icon(() -> stack("end_crystal", 1))
-                .entries((context, entries) -> {
+                .method_47321(class_2561.method_43470("Crystal PvP"))
+                .method_47320(() -> stack("end_crystal", 1))
+                .method_47317((context, entries) -> {
                     add(entries, "netherite_helmet", 1);
                     add(entries, "netherite_chestplate", 1);
                     add(entries, "netherite_leggings", 1);
@@ -40,7 +40,7 @@ public final class CrystalPvPCreativeTab {
                     add(entries, "shulker_box", 1);
                     add(entries, "anvil", 1);
                 })
-                .build();
+                .method_47324();
 
         class_2378.method_10230(
                 class_7923.field_44687,
