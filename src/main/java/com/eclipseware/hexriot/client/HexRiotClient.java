@@ -265,6 +265,14 @@ public class HexRiotClient implements ClientModInitializer {
         this.moduleManager.modules.add(blink);
         Module theme = new Module("Theme", Category.Render, "Customizes the client's UI colors and animations.");
         this.moduleManager.modules.add(theme);
+        this.settingsManager.rSetting(new Setting("Check Place", crystalThrow, true));
+        this.settingsManager.rSetting(new Setting("Place on Obsidian", crystalThrow, true));
+        this.settingsManager.rSetting(new Setting("Place on Bedrock", crystalThrow, true));
+        this.settingsManager.rSetting(new Setting("Auto Break", crystalThrow, true));
+        this.settingsManager.rSetting(new Setting("Silent Switch", crystalThrow, false));
+        this.settingsManager.rSetting(new Setting("Swap Back", crystalThrow, true));
+        this.settingsManager.rSetting(new Setting("Switch Delay", crystalThrow, 0.0d, 0.0d, 500.0d, true));
+        this.settingsManager.rSetting(new Setting("Place Delay", crystalThrow, 250.0d, 0.0d, 1000.0d, true));
         this.settingsManager.rSetting(new Setting("Accent R", theme, 155.0d, 0.0d, 255.0d, true));
         this.settingsManager.rSetting(new Setting("Accent G", theme, 60.0d, 0.0d, 255.0d, true));
         this.settingsManager.rSetting(new Setting("Accent B", theme, 255.0d, 0.0d, 255.0d, true));
