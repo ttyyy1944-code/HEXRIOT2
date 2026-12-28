@@ -4,6 +4,7 @@ import com.eclipseware.hexriot.client.HexRiotClient;
 import com.eclipseware.hexriot.client.module.Category;
 import com.eclipseware.hexriot.client.module.Module;
 import com.eclipseware.hexriot.client.setting.Setting;
+import com.eclipseware.hexriot.client.utils.ModuleUtils;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.class_1268;
@@ -102,7 +103,7 @@ public final class ElytraSwap extends Module {
                 && System.currentTimeMillis() - this.lastRocketSwapTime > 1000L) {
             int rocketSlot = findRocket();
             if (rocketSlot != -1) {
-                mc.field_1724.method_31548().field_7545 = rocketSlot;
+                ModuleUtils.switchToSlot(rocketSlot);
                 mc.field_1761.method_2919(mc.field_1724, class_1268.field_5808);
                 mc.field_1724.method_6104(class_1268.field_5808);
                 this.rocketUsed = true;
