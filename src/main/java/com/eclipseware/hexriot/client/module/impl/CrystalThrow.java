@@ -173,9 +173,9 @@ public final class CrystalThrow extends Module {
 
     private boolean isBedrock(class_3965 hit) {
         if (hit == null) return false;
-        String blockKey = mc.field_1687.method_8320(hit.method_17777())
-                .method_26204().method_9539();
-        return "block.minecraft.bedrock".equals(blockKey);
+        String blockPath = class_7923.field_41179.method_10221(
+                mc.field_1687.method_8320(hit.method_17777()).method_26204()).method_12832();
+        return "bedrock".equals(blockPath);
     }
 
     private boolean switchForAction(int slot) {
