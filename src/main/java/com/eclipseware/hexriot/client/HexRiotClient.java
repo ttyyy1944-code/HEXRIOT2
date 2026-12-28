@@ -38,6 +38,7 @@ import com.eclipseware.hexriot.client.module.impl.CrystalThrow;
 import com.eclipseware.hexriot.client.module.impl.DetectionAlert;
 import com.eclipseware.hexriot.client.module.impl.ESP;
 import com.eclipseware.hexriot.client.module.impl.ElytraBoost;
+import com.eclipseware.hexriot.client.module.impl.ElytraSwap;
 import com.eclipseware.hexriot.client.module.impl.FastPlace;
 import com.eclipseware.hexriot.client.module.impl.Flight;
 import com.eclipseware.hexriot.client.module.impl.Freecam;
@@ -149,6 +150,7 @@ public class HexRiotClient implements ClientModInitializer {
         Module scaffold = new Scaffold();
         Module xray = new Xray();
         Module elytraBoost = new ElytraBoost();
+        Module elytraSwap = new ElytraSwap();
         Module configurator = new Configurator();
         Module fullbright = new Fullbright();
         Module reach = new Reach();
@@ -203,6 +205,7 @@ public class HexRiotClient implements ClientModInitializer {
         this.moduleManager.modules.add(scaffold);
         this.moduleManager.modules.add(xray);
         this.moduleManager.modules.add(elytraBoost);
+        this.moduleManager.modules.add(elytraSwap);
         this.moduleManager.modules.add(configurator);
         this.moduleManager.modules.add(fullbright);
         this.moduleManager.modules.add(reach);
