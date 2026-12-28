@@ -84,6 +84,20 @@ public final class CrystalThrow extends Module {
         }
 
         class_2338 pos = targetPos;
+        boolean bedrockBase = isBedrock(supportHit);
+        if (bedrockBase) {
+            if (!bool("Place on Bedrock", true)) return;
+            class_2338 bedrockPos = supportHit.method_17777();
+            if (bool("Check Place", true) && !hasCrystalSpace(bedrockPos)) return;
+            int crystalSlot = ModuleUtils.findItemInHotbar(class_1802.field_8301);
+            if (crystalSlot < 0 || !switchForAction(crystalSlot) || !placeDelayReady()) return;
+            placeCrystal(bedrockPos);
+            lastPlaceAt = System.currentTimeMillis();
+            restoreOriginalSlot();
+            targetPos = null;
+            supportHit = null;
+            return;
+        }
         if (bool("Check Place", true) && !hasCrystalSpace(pos)) {
             resetCycle();
             return;
@@ -142,7 +156,6 @@ public final class CrystalThrow extends Module {
             return;
         }
 
-        if (!bool("Place on Bedrock", true) && isBedrock(supportHit)) return;
         int obsidianSlot = ModuleUtils.findItemInHotbar(class_1802.field_8281);
         if (obsidianSlot < 0 || supportHit == null || !switchForAction(obsidianSlot) || !placeDelayReady()) return;
 
