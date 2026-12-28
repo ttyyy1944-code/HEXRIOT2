@@ -1,10 +1,8 @@
 package com.eclipseware.hexriot.client.module.impl;
 
-import com.eclipseware.hexriot.client.clickgui.HudEditorScreen;
 import com.eclipseware.hexriot.client.module.Category;
 import com.eclipseware.hexriot.client.module.Module;
 import com.eclipseware.hexriot.client.ui.HudOverlay;
-import net.minecraft.class_310;
 
 public class HudModule extends Module {
     public HudModule() {
@@ -13,7 +11,8 @@ public class HudModule extends Module {
 
     @Override
     public void onEnable() {
+        // Enabling HUD must never open a screen during config loading.
+        // The overlay is rendered by the client HUD callback.
         HudOverlay.load();
-        if (mc != null) mc.method_1507(new HudEditorScreen());
     }
 }
