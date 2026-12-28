@@ -52,13 +52,15 @@ public final class CrystalPvPCreativeTab {
     private static void add(class_1761.class_7704 entries, String itemId, int count) {
         class_1792 item = findItem(itemId);
         if (item != null) {
-            entries.method_45420(new class_1799(item, count));
+            // Creative-tab entries must be single-item stacks in 1.21.11.
+            // Players can take a full stack from the creative inventory normally.
+            entries.method_45420(new class_1799(item, 1));
         }
     }
 
     private static class_1799 stack(String itemId, int count) {
         class_1792 item = findItem(itemId);
-        return new class_1799(item, count);
+        return new class_1799(item, 1);
     }
 
     private static class_1792 findItem(String itemId) {
